@@ -10,7 +10,7 @@ import { pentecostProgrammeGroups } from "@/lib/programmes";
 const fieldClass = "grid gap-1.5 text-sm font-medium";
 const selectClass = "h-11 w-full rounded-md border bg-background px-3.5 text-sm text-foreground";
 
-export function SignUpForm({ defaultAccountType = "student" }: { defaultAccountType?: "student" | "tutor" | "both" }) {
+export function SignUpForm({ accountIntent = "student" }: { accountIntent?: "student" | "tutor" }) {
   const formRef = useRef<HTMLFormElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
@@ -37,8 +37,7 @@ export function SignUpForm({ defaultAccountType = "student" }: { defaultAccountT
       return;
     }
 
-    const accountType = new FormData(event.currentTarget).get("accountType");
-    const wantsToTutor = accountType === "tutor" || accountType === "both";
+    const wantsToTutor = accountIntent === "tutor";
     setNextStep(wantsToTutor ? "/become-a-tutor" : "/tutors");
     setNotice(wantsToTutor
       ? "Your sign-up preview is ready. No account was created or details sent. If you continue, your name, programme, and level will carry into the tutor application preview on this device."
@@ -73,10 +72,6 @@ export function SignUpForm({ defaultAccountType = "student" }: { defaultAccountT
           </label>
           <label className={fieldClass} htmlFor="academic-level">Academic level
             <select id="academic-level" name="academicLevel" defaultValue="" className={selectClass} required><option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option></select>
-          </label>
-          <label className={fieldClass} htmlFor="account-type">Account type
-            <select id="account-type" name="accountType" defaultValue={defaultAccountType} className={selectClass} required><option value="student">Student</option><option value="tutor">Tutor</option><option value="both">Student and tutor</option></select>
-            <span className="text-xs font-normal leading-relaxed text-muted-foreground">Choose Student to find a tutor. Choose Tutor or Student and tutor to continue to the tutor application.</span>
           </label>
           <label className={`${fieldClass} sm:col-span-2`} htmlFor="student-id-card">Student ID card
             <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50">
