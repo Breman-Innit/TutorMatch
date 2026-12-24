@@ -83,7 +83,7 @@ export default function HomePage() {
               <p className="text-sm font-medium text-primary">Become a tutor</p>
               <h2 className="mt-3 max-w-sm text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">Share what you know. Help someone move forward.</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">If you have done well in a course, you can use what you learned to support another student.</p>
-              <Link href="/sign-up?intent=tutor" className={buttonStyles({ size: "lg", className: "mt-6" })}>Become a tutor <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <Link href="/become-a-tutor" className={buttonStyles({ size: "lg", className: "mt-6" })}>Become a tutor <ArrowRight className="size-4" aria-hidden="true" /></Link>
             </Reveal>
             <Stagger className="divide-y border-y">
               <StaggerItem><article className="grid gap-2 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4 sm:py-6"><span className="text-sm tabular-nums text-muted-foreground">01</span><div><h3 className="font-medium">Choose the courses you know</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Tell us which courses you feel ready to tutor and share your results for review.</p></div></article></StaggerItem>

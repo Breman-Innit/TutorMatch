@@ -10,20 +10,17 @@ import { pentecostProgrammeGroups } from "@/lib/programmes";
 const fieldClass = "grid gap-1.5 text-sm font-medium";
 const selectClass = "h-11 w-full rounded-md border bg-background px-3.5 text-sm text-foreground";
 
-export function SignUpForm({ accountIntent = "student" }: { accountIntent?: "student" | "tutor" }) {
-  const formRef = useRef<HTMLFormElement>(null);
+export function SignUpForm() {
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [fileName, setFileName] = useState("");
   const [notice, setNotice] = useState("");
-  const [nextStep, setNextStep] = useState<"/become-a-tutor" | "/tutors" | "">("");
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     setFileName(event.target.files?.[0]?.name ?? "");
     setNotice("");
-    setNextStep("");
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -37,16 +34,12 @@ export function SignUpForm({ accountIntent = "student" }: { accountIntent?: "stu
       return;
     }
 
-    const wantsToTutor = accountIntent === "tutor";
-    setNextStep(wantsToTutor ? "/become-a-tutor" : "/tutors");
-    setNotice(wantsToTutor
-      ? "Your sign-up preview is ready. No account was created or details sent. If you continue, your name, programme, and level will carry into the tutor application preview on this device."
-      : "Your sign-up preview is ready. No account was created and your details were not sent or saved. Continue to the student tutor directory preview.");
+    setNotice("Your student account preview is ready. No account was created and your details were not sent or saved.");
   };
 
   return (
     <>
-      <form ref={formRef} onSubmit={handleSubmit} onChange={() => { if (notice) { setNotice(""); setNextStep(""); } }} noValidate={false}>
+      <form onSubmit={handleSubmit} onChange={() => { if (notice) setNotice(""); }} noValidate={false}>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           <label className={fieldClass} htmlFor="full-name">Full name<Input id="full-name" name="fullName" autoComplete="name" placeholder="e.g. Ama Mensah" required /></label>
           <label className={fieldClass} htmlFor="email">Email address<Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
@@ -83,11 +76,7 @@ export function SignUpForm({ accountIntent = "student" }: { accountIntent?: "stu
           <label className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground sm:col-span-2"><input type="checkbox" required className="mt-1 size-4 accent-primary" /><span>I confirm these details match my student records.</span></label>
         </div>
 
-        {notice && <div role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground"><p>{notice}</p>{nextStep && <Link href={nextStep} onClick={() => {
-          if (nextStep !== "/become-a-tutor" || !formRef.current) return;
-          const values = new FormData(formRef.current);
-          sessionStorage.setItem("tutormatch:tutor-signup-preview", JSON.stringify({ name: values.get("fullName"), programme: values.get("programme"), level: values.get("academicLevel") }));
-        }} className="mt-3 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">{nextStep === "/become-a-tutor" ? "Continue to tutor application" : "Continue to find a tutor"}<ArrowRight className="size-4" aria-hidden="true" /></Link>}</div>}
+        {notice && <div role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground">{notice}<Link href="/tutors" className="mt-3 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">Continue to find a tutor<ArrowRight className="size-4" aria-hidden="true" /></Link></div>}
         <button type="submit" className={`${buttonStyles({ size: "lg" })} mt-6 w-full`}>
           Create account <ArrowRight className="size-4" aria-hidden="true" />
         </button>

@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock3, FileCheck2, Upload, Video, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock3, Eye, EyeOff, FileCheck2, Upload, Video, MapPin } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sampleCourses } from "@/lib/sample-data";
 import { pentecostProgrammeGroups } from "@/lib/programmes";
 
-const steps = ["Profile", "Courses", "Rate & availability", "Results", "Review"];
+const steps = ["Account", "Tutor profile", "Courses", "Rate & availability", "Results", "Review"];
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const formats = ["Online", "In person"] as const;
 const gradeOptions = ["A", "B+", "B", "C+", "C", "Other"];
@@ -21,6 +21,13 @@ export function TutorApplicationWizard() {
   const [step, setStep] = useState(0);
   const [complete, setComplete] = useState(false);
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [studentId, setStudentId] = useState("");
+  const [studentIdFile, setStudentIdFile] = useState("");
   const [programme, setProgramme] = useState("");
   const [level, setLevel] = useState("");
   const [bio, setBio] = useState("");
@@ -32,27 +39,13 @@ export function TutorApplicationWizard() {
   const [grades, setGrades] = useState<Record<string, string>>({});
   const [resultsFile, setResultsFile] = useState("");
 
-  useEffect(() => {
-    const savedPreview = sessionStorage.getItem("tutormatch:tutor-signup-preview");
-    if (!savedPreview) return;
-    try {
-      const details = JSON.parse(savedPreview) as { name?: unknown; programme?: unknown; level?: unknown };
-      if (typeof details.name === "string") setName(details.name);
-      if (typeof details.programme === "string") setProgramme(details.programme);
-      if (typeof details.level === "string") setLevel(details.level);
-    } catch {
-      // Ignore an invalid browser preview value and let the applicant enter details here.
-    } finally {
-      sessionStorage.removeItem("tutormatch:tutor-signup-preview");
-    }
-  }, []);
-
   const courses = sampleCourses;
-  const profileReady = Boolean(name.trim().length >= 2 && programme && level && bio.trim().length >= 20);
+  const accountReady = Boolean(name.trim().length >= 2 && email.includes("@") && password.length >= 8 && password === confirmPassword && studentId.trim() && studentIdFile && programme && level);
+  const profileReady = bio.trim().length >= 20;
   const coursesReady = selectedCourses.length > 0;
   const scheduleReady = Number(rate) > 0 && selectedFormats.length > 0 && selectedDays.length > 0;
   const resultsReady = Boolean(resultsFile) && selectedCourses.every((code) => Boolean(grades[code]));
-  const canContinue = [profileReady, coursesReady, scheduleReady, resultsReady, true][step];
+  const canContinue = [accountReady, profileReady, coursesReady, scheduleReady, resultsReady, true][step];
 
   const toggleCourse = (course: TutorCourse) => {
     if (selectedCourses.includes(course.code)) {
@@ -72,6 +65,7 @@ export function TutorApplicationWizard() {
   };
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => setResultsFile(event.target.files?.[0]?.name ?? "");
+  const handleStudentIdFile = (event: ChangeEvent<HTMLInputElement>) => setStudentIdFile(event.target.files?.[0]?.name ?? "");
   const selectedCourseDetails = selectedCourses.map((code) => courses.find((course) => course.code === code)).filter((course): course is TutorCourse => Boolean(course));
 
   const handleNext = (event: FormEvent<HTMLFormElement>) => {
@@ -103,7 +97,7 @@ export function TutorApplicationWizard() {
   return (
     <div className="overflow-hidden rounded-2xl border bg-background shadow-sm">
       <div className="border-b px-5 py-5 sm:px-8 sm:py-6">
-        <ol aria-label="Application progress" className="grid grid-cols-5 gap-2">
+        <ol aria-label="Tutor account and application progress" className="grid grid-cols-6 gap-2">
           {steps.map((label, index) => {
             const active = index === step;
             const passed = index < step;
@@ -121,27 +115,46 @@ export function TutorApplicationWizard() {
 
       <form onSubmit={handleNext}>
         <div className="min-h-[380px] px-5 py-6 sm:px-8 sm:py-8">
-          {step === 0 && <div className="grid gap-5 sm:grid-cols-2">
-            <label className={fieldClass} htmlFor="tutor-name">Full name<Input id="tutor-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name as it appears on your results" required /></label>
-            <label className={fieldClass} htmlFor="tutor-programme">Programme
-              <select id="tutor-programme" value={programme} onChange={(event) => setProgramme(event.target.value)} className={selectClass} required>
-                <option value="" disabled>Select your programme</option>
-                {pentecostProgrammeGroups.map((group) => <optgroup key={group.name} label={group.name}>{group.programmes.map((item) => <option key={item}>{item}</option>)}</optgroup>)}
-              </select>
-            </label>
-            <label className={fieldClass} htmlFor="tutor-level">Current level
-              <select id="tutor-level" value={level} onChange={(event) => setLevel(event.target.value)} className={selectClass} required>
-                <option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option><option>Postgraduate</option>
-              </select>
-            </label>
-            <label className={`${fieldClass} sm:col-span-2`} htmlFor="tutor-bio">Short introduction
-              <textarea id="tutor-bio" value={bio} onChange={(event) => setBio(event.target.value)} minLength={20} maxLength={400} rows={4} required placeholder="Tell students how you explain difficult topics and what they can expect in a session." className="w-full resize-y rounded-md border bg-background px-3.5 py-3 text-sm font-normal leading-relaxed placeholder:text-muted-foreground" />
-              <span className="text-xs font-normal text-muted-foreground">At least 20 characters · {bio.length}/400</span>
-            </label>
-            {!profileReady && <p className="text-xs text-muted-foreground sm:col-span-2">Complete each field to continue. Your introduction needs at least 20 characters.</p>}
+          {step === 0 && <div>
+            <p className="text-sm leading-relaxed text-muted-foreground">Create your Pentecost University tutor account. These details also help reviewers verify your student status.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <label className={fieldClass} htmlFor="tutor-name">Full name<Input id="tutor-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name as it appears on your results" required /></label>
+              <label className={fieldClass} htmlFor="tutor-email">Email address<Input id="tutor-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></label>
+              <label className={fieldClass} htmlFor="tutor-password">Password
+                <span className="relative block"><Input id="tutor-password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required className="pr-12" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"><Eye className={showPassword ? "hidden" : "size-4"} aria-hidden="true" /><EyeOff className={showPassword ? "size-4" : "hidden"} aria-hidden="true" /></button></span>
+              </label>
+              <label className={fieldClass} htmlFor="tutor-confirm-password">Confirm password
+                <span className="relative block"><Input id="tutor-confirm-password" type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" minLength={8} placeholder="Enter your password again" required className="pr-12" /><button type="button" onClick={() => setShowConfirmPassword((visible) => !visible)} aria-label={showConfirmPassword ? "Hide password confirmation" : "Show password confirmation"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"><Eye className={showConfirmPassword ? "hidden" : "size-4"} aria-hidden="true" /><EyeOff className={showConfirmPassword ? "size-4" : "hidden"} aria-hidden="true" /></button></span>
+              </label>
+              <label className={fieldClass} htmlFor="tutor-student-id">Student ID number<Input id="tutor-student-id" value={studentId} onChange={(event) => setStudentId(event.target.value)} autoComplete="off" placeholder="Your university ID" required /></label>
+              <label className={fieldClass} htmlFor="tutor-programme">Programme
+                <select id="tutor-programme" value={programme} onChange={(event) => setProgramme(event.target.value)} className={selectClass} required>
+                  <option value="" disabled>Select your programme</option>
+                  {pentecostProgrammeGroups.map((group) => <optgroup key={group.name} label={group.name}>{group.programmes.map((item) => <option key={item}>{item}</option>)}</optgroup>)}
+                </select>
+              </label>
+              <label className={fieldClass} htmlFor="tutor-level">Current level
+                <select id="tutor-level" value={level} onChange={(event) => setLevel(event.target.value)} className={selectClass} required>
+                  <option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option><option>Postgraduate</option>
+                </select>
+              </label>
+              <label className={`${fieldClass} sm:col-span-2`} htmlFor="tutor-student-id-card">Student ID card
+                <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50"><Upload className="size-5 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{studentIdFile || "Choose an image to attach"}</span><span className="mt-0.5 block text-xs font-normal">JPG or PNG</span></span><input id="tutor-student-id-card" type="file" accept="image/jpeg,image/png" onChange={handleStudentIdFile} required className="absolute inset-0 cursor-pointer opacity-0" aria-label="Choose student ID card image" /></span>
+              </label>
+              {!accountReady && <p className="text-xs text-muted-foreground sm:col-span-2">Complete your account details, use a valid email, and make sure both passwords match.</p>}
+            </div>
           </div>}
 
-          {step === 1 && <div>
+          {step === 1 && <div className="max-w-2xl">
+            <div className="rounded-xl border bg-muted/25 p-4 text-sm"><p className="font-medium">{name} · {programme}</p><p className="mt-1 text-xs text-muted-foreground">{level} · {email}</p></div>
+            <label className={`${fieldClass} mt-5`} htmlFor="tutor-bio">Short introduction
+              <textarea id="tutor-bio" value={bio} onChange={(event) => setBio(event.target.value)} minLength={20} maxLength={400} rows={5} required placeholder="Tell students how you explain difficult topics and what they can expect in a session." className="w-full resize-y rounded-md border bg-background px-3.5 py-3 text-sm font-normal leading-relaxed placeholder:text-muted-foreground" />
+              <span className="text-xs font-normal text-muted-foreground">At least 20 characters · {bio.length}/400</span>
+            </label>
+            {!profileReady && <p className="mt-3 text-xs text-muted-foreground">Write at least 20 characters so students can get a feel for how you teach.</p>}
+          </div>}
+
+          {step === 2 && <div>
             <p className="text-sm leading-relaxed text-muted-foreground">Choose the courses you’ve passed and feel ready to teach. You’ll add your result for each course next.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {courses.map((course) => {
@@ -156,7 +169,7 @@ export function TutorApplicationWizard() {
             {!coursesReady && <p className="mt-2 text-xs text-amber-700">Choose at least one course to continue.</p>}
           </div>}
 
-          {step === 2 && <div className="grid gap-7 lg:grid-cols-2">
+          {step === 3 && <div className="grid gap-7 lg:grid-cols-2">
             <div>
               <label className={fieldClass} htmlFor="tutor-rate">Your tutoring rate
                 <span className="relative block"><span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-muted-foreground">GH₵</span><Input id="tutor-rate" type="number" min="1" max="1000" step="1" value={rate} onChange={(event) => setRate(event.target.value)} className="pl-12" required /></span>
@@ -190,7 +203,7 @@ export function TutorApplicationWizard() {
             </fieldset>
           </div>}
 
-          {step === 3 && <div className="max-w-2xl">
+          {step === 4 && <div className="max-w-2xl">
             <div className="flex gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
               <FileCheck2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
               <p className="text-sm leading-relaxed">Add your academic results and enter the grade you earned in each selected course. These help reviewers check your course requests.</p>
@@ -213,12 +226,15 @@ export function TutorApplicationWizard() {
             {!resultsReady && <p className="mt-3 text-xs text-muted-foreground">Select a grade for each course and attach your results document to continue.</p>}
           </div>}
 
-          {step === 4 && <div className="grid gap-5 lg:grid-cols-2">
+          {step === 5 && <div className="grid gap-5 lg:grid-cols-2">
             <section className="rounded-xl border p-4 sm:p-5">
-              <div className="flex items-center gap-2"><BadgeCheck className="size-4 text-primary" aria-hidden="true" /><h3 className="font-semibold">Tutor profile</h3></div>
+              <div className="flex items-center gap-2"><BadgeCheck className="size-4 text-primary" aria-hidden="true" /><h3 className="font-semibold">Tutor account and profile</h3></div>
               <dl className="mt-4 space-y-3 text-sm">
                 <div><dt className="text-xs text-muted-foreground">Name</dt><dd className="mt-0.5 font-medium">{name}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Email</dt><dd className="mt-0.5 font-medium">{email}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Programme · level</dt><dd className="mt-0.5 font-medium">{programme} · {level}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Student ID</dt><dd className="mt-0.5 font-medium">••••{studentId.slice(-4)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Student ID card</dt><dd className="mt-0.5 font-medium">{studentIdFile}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Introduction</dt><dd className="mt-0.5 leading-relaxed">{bio}</dd></div>
               </dl>
             </section>

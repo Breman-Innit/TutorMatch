@@ -5,17 +5,11 @@ import { Container } from "@/components/site/container";
 import { SignUpForm } from "@/components/site/sign-up-form";
 
 export const metadata: Metadata = {
-  title: "Create your account",
+  title: "Create your student account",
   description: "Create a TutorMatch account for Pentecost University peer tutoring.",
 };
 
-type SignUpPageProps = { searchParams?: Promise<{ intent?: string | string[] }> };
-
-export default async function SignUpPage({ searchParams }: SignUpPageProps) {
-  const params = await searchParams;
-  const requestedIntent = Array.isArray(params?.intent) ? params.intent[0] : params?.intent;
-  const accountIntent = requestedIntent === "tutor" ? "tutor" : "student";
-  const tutorIntent = accountIntent === "tutor";
+export default function SignUpPage() {
   return (
     <section className="py-8 sm:py-12 lg:py-16">
       <Container>
@@ -35,10 +29,10 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
           <div className="px-5 py-8 sm:px-9 sm:py-10 lg:px-10">
             <div className="mx-auto max-w-xl">
               <p className="text-sm font-medium text-primary">Get started with TutorMatch</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{tutorIntent ? "Create your tutor account" : "Create your account"}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tutorIntent ? "After this sign-up preview, you can continue to the tutor application." : "Add your details to get set up with your campus community."}</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Create your student account</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Add your details to get set up with your campus community.</p>
 
-              <SignUpForm accountIntent={accountIntent} />
+              <SignUpForm />
             </div>
           </div>
         </div>

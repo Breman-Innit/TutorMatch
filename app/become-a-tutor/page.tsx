@@ -4,7 +4,7 @@ import { TutorApplicationWizard } from "@/components/site/tutor-application-wiza
 
 export const metadata: Metadata = {
   title: "Become a tutor",
-  description: "Prepare your TutorMatch peer tutor application.",
+  description: "Create your tutor account and prepare your TutorMatch peer tutor application.",
 };
 
 export default function BecomeATutorPage() {
@@ -13,8 +13,8 @@ export default function BecomeATutorPage() {
       <Container>
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-medium text-primary">Tutor application</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Share what you know</h1>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Tell students what you can help with, choose when you’re available, and prepare your course results for review.</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Become a TutorMatch tutor</h1>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Create your tutor account, choose the courses you can teach, set your availability, and prepare your results for review—all in one flow.</p>
           <div className="mt-6 rounded-xl border bg-muted/30 px-4 py-3 text-sm text-muted-foreground sm:px-5">
             You can review everything before finishing. This application preview stays in your browser and isn’t submitted.
           </div>
