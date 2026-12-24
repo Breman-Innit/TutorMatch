@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   description: "Find a peer tutor for your Pentecost University courses.",
 };
 
-export default function TutorsPage() {
+type TutorsPageProps = { searchParams: Promise<{ q?: string | string[]; programme?: string | string[]; course?: string | string[] }> };
+
+export default async function TutorsPage({ searchParams }: TutorsPageProps) {
+  const params = await searchParams;
+  const getValue = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] ?? "" : value ?? "";
   return (
     <section className="py-10 sm:py-14 lg:py-16">
       <Container>
@@ -17,7 +21,7 @@ export default function TutorsPage() {
           <div>
             <p className="text-sm font-medium text-primary">Your student community</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Find your tutor</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">Get course-specific help from students who have already taken the class.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">Start with your programme or a course, then compare tutors who can help.</p>
           </div>
           <div className="hidden items-center gap-2 rounded-full border bg-background px-3.5 py-2 text-xs text-muted-foreground sm:inline-flex">
             <BookOpenCheck className="size-4 text-primary" aria-hidden="true" /> Pentecost University
@@ -31,7 +35,7 @@ export default function TutorsPage() {
         </div>
 
         <div className="mt-6">
-          <TutorDirectory tutors={sampleTutors} />
+          <TutorDirectory tutors={sampleTutors} initialQuery={getValue(params.q)} initialProgramme={getValue(params.programme)} initialCourse={getValue(params.course)} />
         </div>
       </Container>
     </section>

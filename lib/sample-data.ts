@@ -20,13 +20,13 @@ export type CoursePreview = {
 };
 
 export const sampleTutors: TutorPreview[] = [
-  { id: "ama-owusu", name: "Ama Owusu", photo: "/images/tutor-ama-owusu.webp", programme: "BSc Accounting", level: 300, price: 40, rating: 4.9, reviews: 32, courses: ["ACCT 201", "STAT 210"], formats: ["Online", "In person"], availability: "Today" },
-  { id: "kofi-mensah", name: "Kofi Mensah", photo: "/images/tutor-kofi-mensah.webp", programme: "BSc Computer Science", level: 400, price: 50, rating: 4.8, reviews: 27, courses: ["CSC 205", "MATH 151"], formats: ["Online"], availability: "This week" },
-  { id: "efua-annan", name: "Efua Annan", photo: "/images/tutor-efua-annan.webp", programme: "BA Theology", level: 300, price: 30, rating: 4.9, reviews: 19, courses: ["THEO 201"], formats: ["In person"], availability: "Today" },
-  { id: "yaw-boateng", name: "Yaw Boateng", photo: "/images/tutor-yaw-boateng.webp", programme: "BSc Business Admin", level: 400, price: 35, rating: 4.7, reviews: 24, courses: ["STAT 210", "ECON 101"], formats: ["Online", "In person"], availability: "This week" },
-  { id: "abena-darko", name: "Abena Darko", photo: "/images/tutor-abena-darko.webp", programme: "BSc Economics", level: 300, price: 45, rating: 4.8, reviews: 15, courses: ["ECON 101", "STAT 210"], formats: ["Online"], availability: "Today" },
-  { id: "nana-quartey", name: "Nana Quartey", photo: "/images/tutor-nana-quartey.webp", programme: "BSc Mathematics", level: 400, price: 40, rating: 5.0, reviews: 11, courses: ["MATH 151", "CSC 205"], formats: ["Online", "In person"], availability: "This week" },
-  { id: "kojo-asante", name: "Kojo Asante", photo: "/images/tutor-kojo-asante.webp", programme: "BSc Business Administration", level: 300, price: 35, rating: 4.8, reviews: 13, courses: ["ECON 101", "STAT 210"], formats: ["Online", "In person"], availability: "Today" },
+  { id: "ama-owusu", name: "Ama Owusu", photo: "/images/tutor-ama-owusu.webp", programme: "BSc Business Administration (Accounting)", level: 300, price: 40, rating: 4.9, reviews: 32, courses: ["ACCT 201", "STAT 210"], formats: ["Online", "In person"], availability: "Today" },
+  { id: "kofi-mensah", name: "Kofi Mensah", photo: "/images/tutor-kofi-mensah.webp", programme: "BSc in Information Technology", level: 400, price: 50, rating: 4.8, reviews: 27, courses: ["CSC 205", "MATH 151"], formats: ["Online"], availability: "This week" },
+  { id: "efua-annan", name: "Efua Annan", photo: "/images/tutor-efua-annan.webp", programme: "BA Theology (Options-Theology, Mission Studies, Biblical Studies)", level: 300, price: 30, rating: 4.9, reviews: 19, courses: ["THEO 201"], formats: ["In person"], availability: "Today" },
+  { id: "yaw-boateng", name: "Yaw Boateng", photo: "/images/tutor-yaw-boateng.webp", programme: "BSc Business Administration (Logistics & Supply Chain Management)", level: 400, price: 35, rating: 4.7, reviews: 24, courses: ["STAT 210", "ECON 101"], formats: ["Online", "In person"], availability: "This week" },
+  { id: "abena-darko", name: "Abena Darko", photo: "/images/tutor-abena-darko.webp", programme: "BSc Actuarial Science", level: 300, price: 45, rating: 4.8, reviews: 15, courses: ["ECON 101", "STAT 210"], formats: ["Online"], availability: "Today" },
+  { id: "nana-quartey", name: "Nana Quartey", photo: "/images/tutor-nana-quartey.webp", programme: "BSc Actuarial Science", level: 400, price: 40, rating: 5.0, reviews: 11, courses: ["MATH 151", "CSC 205"], formats: ["Online", "In person"], availability: "This week" },
+  { id: "kojo-asante", name: "Kojo Asante", photo: "/images/tutor-kojo-asante.webp", programme: "BSc Business Administration (Banking & Finance)", level: 300, price: 35, rating: 4.8, reviews: 13, courses: ["ECON 101", "STAT 210"], formats: ["Online", "In person"], availability: "Today" },
 ];
 
 export const sampleCourses: CoursePreview[] = [

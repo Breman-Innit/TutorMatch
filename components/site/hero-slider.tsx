@@ -7,6 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buttonStyles } from "@/components/ui/button";
 import { ease } from "@/lib/motion";
+import { CourseSearch } from "@/components/site/course-search";
 
 const slides = [
   { image: "/images/img1.webp", eyebrow: "Your next breakthrough starts here", title: "Learn from somebody who has already been there.", detail: "TutorMatch connects Pentecost University students with verified peer tutors for one-to-one support." },
@@ -52,13 +53,17 @@ export function HeroSlider() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="#how-it-works" className={buttonStyles({ size: "lg", className: "bg-white text-slate-950 hover:bg-white/90" })}>
-                How it works <ArrowDown className="size-4" aria-hidden="true" />
+            <div className="mt-8">
+              <CourseSearch />
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+              <Link href="/tutors" className={buttonStyles({ size: "lg", className: "bg-white text-slate-950 hover:bg-white/90" })}>
+                Browse tutors <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
+              <Link href="#how-it-works" className="text-sm font-medium text-white/90 underline decoration-white/50 underline-offset-4 transition-colors hover:text-white">How it works <ArrowDown className="inline size-4" aria-hidden="true" /></Link>
               <Link href="/sign-in" className="text-sm font-medium text-white/90 underline decoration-white/50 underline-offset-4 transition-colors hover:text-white">
                 Sign in
               </Link>
+              </div>
             </div>
           </div>
         </div>

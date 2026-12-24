@@ -4,53 +4,129 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Clock3, MapPin, Search, Star, Video, X } from "lucide-react";
-import type { TutorPreview } from "@/lib/sample-data";
+import { sampleCourses, type TutorPreview } from "@/lib/sample-data";
 import { Input } from "@/components/ui/input";
+import { pentecostProgrammeGroups } from "@/lib/programmes";
 
 const selectClass = "h-11 w-full rounded-md border bg-background px-3 text-sm text-foreground";
 const avatarColors = ["bg-sky-100 text-sky-800", "bg-amber-100 text-amber-800", "bg-emerald-100 text-emerald-800", "bg-violet-100 text-violet-800", "bg-rose-100 text-rose-800", "bg-cyan-100 text-cyan-800"];
 
-export function TutorDirectory({ tutors }: { tutors: TutorPreview[] }) {
-  const [query, setQuery] = useState("");
-  const [course, setCourse] = useState("");
+const normalize = (value: string) => value.toLocaleLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+
+function isCloseWord(query: string, candidate: string) {
+  if (candidate.startsWith(query) || query.startsWith(candidate)) return true;
+  if (query.length < 5 || Math.abs(query.length - candidate.length) > 1) return false;
+
+  let differences = 0;
+  let left = 0;
+  let right = 0;
+  while (left < query.length && right < candidate.length) {
+    if (query[left] === candidate[right]) {
+      left += 1;
+      right += 1;
+      continue;
+    }
+    differences += 1;
+    if (differences > 1) return false;
+    if (query.length > candidate.length) left += 1;
+    else if (candidate.length > query.length) right += 1;
+    else { left += 1; right += 1; }
+  }
+  return differences + (left < query.length || right < candidate.length ? 1 : 0) <= 1;
+}
+
+function tutorSearchFields(tutor: TutorPreview) {
+  const courses = tutor.courses.map((code) => {
+    const course = sampleCourses.find((item) => normalize(item.code) === normalize(code));
+    return [code, course?.name ?? "", course?.programme ?? ""].join(" ");
+  });
+  return {
+    name: normalize(tutor.name),
+    programme: normalize(tutor.programme),
+    courses: courses.map(normalize),
+    all: normalize([tutor.name, tutor.programme, tutor.level, ...courses, ...tutor.formats, tutor.availability].join(" ")),
+  };
+}
+
+function getMatchScore(tutor: TutorPreview, query: string) {
+  if (!query) return 0;
+  const fields = tutorSearchFields(tutor);
+  const normalizedQuery = normalize(query);
+  const terms = normalizedQuery.split(" ").filter(Boolean);
+  const words = fields.all.split(" ");
+  if (!terms.every((term) => words.some((word) => isCloseWord(term, word)))) return -1;
+
+  let score = terms.length * 5;
+  if (fields.name === normalizedQuery) score += 120;
+  else if (fields.name.startsWith(normalizedQuery)) score += 90;
+  else if (fields.name.includes(normalizedQuery)) score += 65;
+  if (fields.programme === normalizedQuery) score += 100;
+  else if (fields.programme.startsWith(normalizedQuery)) score += 75;
+  else if (fields.programme.includes(normalizedQuery)) score += 50;
+  if (fields.courses.some((field) => field === normalizedQuery)) score += 115;
+  else if (fields.courses.some((field) => field.startsWith(normalizedQuery))) score += 85;
+  else if (fields.courses.some((field) => field.includes(normalizedQuery))) score += 60;
+  return score;
+}
+
+export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "", initialCourse = "" }: { tutors: TutorPreview[]; initialQuery?: string; initialProgramme?: string; initialCourse?: string }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [programme, setProgramme] = useState(initialProgramme);
+  const [course, setCourse] = useState(initialCourse);
   const [format, setFormat] = useState("");
   const [availability, setAvailability] = useState("");
-  const [sort, setSort] = useState("rating");
+  const [sort, setSort] = useState("relevance");
 
   const filteredTutors = useMemo(() => {
-    const search = query.trim().toLowerCase();
     return tutors
       .filter((tutor) => {
-        const searchable = [tutor.name, tutor.programme, ...tutor.courses].join(" ").toLowerCase();
-        return (!search || searchable.includes(search))
+        return getMatchScore(tutor, query) >= 0
+          && (!programme || tutor.programme === programme)
           && (!course || tutor.courses.includes(course))
           && (!format || tutor.formats.includes(format as "Online" | "In person"))
           && (!availability || tutor.availability === availability);
       })
-      .sort((a, b) => sort === "price" ? a.price - b.price : b.rating - a.rating || b.reviews - a.reviews);
-  }, [availability, course, format, query, sort, tutors]);
+      .sort((a, b) => {
+        if (sort === "price") return a.price - b.price || b.rating - a.rating;
+        if (sort === "reviews") return b.reviews - a.reviews || b.rating - a.rating;
+        if (sort === "rating") return b.rating - a.rating || b.reviews - a.reviews;
+        return getMatchScore(b, query) - getMatchScore(a, query) || b.rating - a.rating || b.reviews - a.reviews;
+      });
+  }, [availability, course, format, programme, query, sort, tutors]);
 
   const clearFilters = () => {
     setQuery("");
+    setProgramme("");
     setCourse("");
     setFormat("");
     setAvailability("");
-    setSort("rating");
+    setSort("relevance");
   };
 
   return (
     <>
       <div className="rounded-2xl border bg-background p-4 shadow-sm sm:p-5">
-        <label htmlFor="tutor-search" className="sr-only">Search tutors or courses</label>
+        <label htmlFor="tutor-search" className="sr-only">Search tutors, programmes, or courses</label>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input id="tutor-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a course, course code, or tutor" className="h-12 pl-10" autoComplete="off" />
+          <Input id="tutor-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try a tutor, programme, or course name or code" className={`h-12 pl-10 ${query ? "pr-11" : ""}`} autoComplete="off" aria-describedby="tutor-search-help" />
+          {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /></button>}
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <p id="tutor-search-help" className="mt-2 text-xs text-muted-foreground">Search matches keywords across tutor names, programmes, course codes, and course titles. Small spelling mistakes are okay.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="sr-only" htmlFor="programme-filter">Filter by programme</label>
+          <select id="programme-filter" value={programme} onChange={(event) => setProgramme(event.target.value)} className={selectClass}>
+            <option value="">All programmes</option>
+            {pentecostProgrammeGroups.map((group) => (
+              <optgroup key={group.name} label={group.name}>
+                {group.programmes.map((item) => <option key={item} value={item}>{item}</option>)}
+              </optgroup>
+            ))}
+          </select>
           <label className="sr-only" htmlFor="course-filter">Filter by course</label>
           <select id="course-filter" value={course} onChange={(event) => setCourse(event.target.value)} className={selectClass}>
             <option value="">All courses</option>
-            <option>ACCT 201</option><option>CSC 205</option><option>ECON 101</option><option>MATH 151</option><option>STAT 210</option><option>THEO 201</option>
+            {Array.from(new Set(tutors.flatMap((tutor) => tutor.courses))).sort().map((code) => <option key={code}>{code}</option>)}
           </select>
           <label className="sr-only" htmlFor="format-filter">Filter by meeting format</label>
           <select id="format-filter" value={format} onChange={(event) => setFormat(event.target.value)} className={selectClass}>
@@ -77,10 +153,10 @@ export function TutorDirectory({ tutors }: { tutors: TutorPreview[] }) {
           <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{filteredTutors.length} {filteredTutors.length === 1 ? "tutor" : "tutors"} available</p>
         </div>
         <div className="flex items-center gap-2">
-          {(query || course || format || availability) && <button type="button" onClick={clearFilters} className="inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /> Clear filters</button>}
+          {(query || programme || course || format || availability) && <button type="button" onClick={clearFilters} className="inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /> Clear filters</button>}
           <label className="sr-only" htmlFor="sort-tutors">Sort tutors</label>
           <select id="sort-tutors" value={sort} onChange={(event) => setSort(event.target.value)} className="h-10 rounded-md border bg-background px-3 text-sm">
-            <option value="rating">Top rated</option><option value="price">Lowest rate</option>
+            <option value="relevance">Best match</option><option value="rating">Top rated</option><option value="price">Lowest rate</option><option value="reviews">Most reviewed</option>
           </select>
         </div>
       </div>
@@ -103,7 +179,10 @@ export function TutorDirectory({ tutors }: { tutors: TutorPreview[] }) {
               </div>
               <div className="mt-5 border-t pt-4">
                 <p className="text-xs font-medium text-muted-foreground">COURSES</p>
-                <div className="mt-2 flex flex-wrap gap-1.5">{tutor.courses.map((item) => <span key={item} className="rounded-full bg-muted px-2.5 py-1 text-xs">{item}</span>)}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">{tutor.courses.map((item) => {
+                  const courseName = sampleCourses.find((courseItem) => normalize(courseItem.code) === normalize(item))?.name;
+                  return <span key={item} title={courseName} className="rounded-full bg-muted px-2.5 py-1 text-xs">{item}{courseName && <span className="text-muted-foreground"> · {courseName}</span>}</span>;
+                })}</div>
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                   {tutor.formats.map((item) => <span key={item} className="inline-flex items-center gap-1.5">{item === "Online" ? <Video className="size-3.5" aria-hidden="true" /> : <MapPin className="size-3.5" aria-hidden="true" />}{item}</span>)}
                   <span className="inline-flex items-center gap-1.5"><Clock3 className="size-3.5" aria-hidden="true" />Available {tutor.availability.toLowerCase()}</span>

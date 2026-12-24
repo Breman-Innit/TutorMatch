@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function CourseSearch() {
   return (
-    <form action="/sign-in" role="search" className="flex gap-2">
+    <form action="/tutors" role="search" className="flex max-w-2xl gap-2">
       <div className="relative flex-1">
         <label htmlFor="course-search" className="sr-only">
           Search for a course
@@ -17,7 +17,7 @@ export function CourseSearch() {
           id="course-search"
           name="q"
           type="search"
-          placeholder="Search by course name or code, e.g. ACCT 201"
+          placeholder="Search for a course or tutor, e.g. ACCT 201"
           className="pl-10"
           autoComplete="off"
         />
