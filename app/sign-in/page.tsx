@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck } from "lucide-react";
+import { BookOpenCheck } from "lucide-react";
 import { Container } from "@/components/site/container";
-import { Input } from "@/components/ui/input";
-import { buttonStyles } from "@/components/ui/button";
+import { SignInForm } from "@/components/site/sign-in-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -34,13 +33,7 @@ export default function SignInPage() {
               <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Sign in to TutorMatch</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Use the email address connected to your account.</p>
 
-              <div className="mt-8 grid gap-5">
-                <label htmlFor="email" className="grid gap-1.5 text-sm font-medium">Email address<Input id="email" type="email" autoComplete="email" placeholder="you@example.com" /></label>
-                <label htmlFor="password" className="grid gap-1.5 text-sm font-medium">Password<Input id="password" type="password" autoComplete="current-password" placeholder="Enter your password" /></label>
-              </div>
-              <button type="button" className={`${buttonStyles({ size: "lg" })} mt-7 w-full`}>
-                Sign in <ArrowRight className="size-4" aria-hidden="true" />
-              </button>
+              <SignInForm />
               <p className="mt-6 text-center text-sm text-muted-foreground">New to TutorMatch? <Link href="/sign-up" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Create an account</Link></p>
             </div>
           </div>

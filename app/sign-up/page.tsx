@@ -15,7 +15,7 @@ export default function SignUpPage() {
       <Container>
         <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border bg-background shadow-sm lg:grid-cols-[0.85fr_1.15fr]">
           <div className="relative hidden min-h-full flex-col justify-end overflow-hidden bg-slate-950 p-8 text-white lg:flex lg:p-10">
-            <Image src="/images/img4.webp" alt="Students studying together on campus" fill sizes="(min-width: 1024px) 40vw, 0px" className="object-cover opacity-65" />
+            <Image src="/images/img3.webp" alt="Students studying together on campus" fill sizes="(min-width: 1024px) 40vw, 0px" className="object-cover opacity-65" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-slate-950/10" />
             <div className="relative z-10">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium backdrop-blur-sm">

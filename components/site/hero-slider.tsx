@@ -9,12 +9,12 @@ import { buttonStyles } from "@/components/ui/button";
 import { ease } from "@/lib/motion";
 
 const slides = [
-  { image: "/images/img1.jpg", eyebrow: "Your next breakthrough starts here", title: "Learn from somebody who has already been there.", detail: "TutorMatch connects Pentecost University students with verified peer tutors for one-to-one support." },
-  { image: "/images/img2.jpg", eyebrow: "Learn from someone who's been there", title: "Make the hard courses feel possible.", detail: "Get one-to-one guidance from Pentecost University students who have already passed." },
-  { image: "/images/img3.jpg", eyebrow: "Study smarter, together", title: "The right help changes everything.", detail: "Find a peer tutor who understands your classes, your campus, and your goals." },
-  { image: "/images/img4.jpg", eyebrow: "Your learning journey, your way", title: "A little support goes a long way.", detail: "Book a session that fits your schedule and build confidence one course at a time." },
-  { image: "/images/img5.jpg", eyebrow: "Make every study session count", title: "Get focused help with your coursework.", detail: "Work through challenging topics with a peer who has already passed your course." },
-  { image: "/images/img6.jpg", eyebrow: "Progress is better together", title: "Find your people. Find your pace.", detail: "Connect with a student tutor and make a plan that works for your semester." },
+  { image: "/images/img1.webp", eyebrow: "Your next breakthrough starts here", title: "Learn from somebody who has already been there.", detail: "TutorMatch connects Pentecost University students with verified peer tutors for one-to-one support." },
+  { image: "/images/img2.webp", eyebrow: "Learn from someone who's been there", title: "Make the hard courses feel possible.", detail: "Get one-to-one guidance from Pentecost University students who have already passed." },
+  { image: "/images/img3.webp", eyebrow: "Study smarter, together", title: "The right help changes everything.", detail: "Find a peer tutor who understands your classes, your campus, and your goals." },
+  { image: "/images/img4.webp", eyebrow: "Your learning journey, your way", title: "A little support goes a long way.", detail: "Book a session that fits your schedule and build confidence one course at a time." },
+  { image: "/images/img5.webp", eyebrow: "Make every study session count", title: "Get focused help with your coursework.", detail: "Work through challenging topics with a peer who has already passed your course." },
+  { image: "/images/img6.webp", eyebrow: "Progress is better together", title: "Find your people. Find your pace.", detail: "Connect with a student tutor and make a plan that works for your semester." },
 ];
 
 export function HeroSlider() {
@@ -22,11 +22,6 @@ export function HeroSlider() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // Warm the browser cache so a slide is ready before it becomes visible.
-    slides.forEach(({ image }) => {
-      const preload = new window.Image();
-      preload.src = image;
-    });
     const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
   }, []);
