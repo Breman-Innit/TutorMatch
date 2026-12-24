@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   description: "Create a TutorMatch student account to find peer tutoring at Pentecost University.",
 };
 
-export default function SignUpPage() {
+type SignUpPageProps = { searchParams?: Promise<{ accountType?: string | string[] }> };
+
+export default async function SignUpPage({ searchParams }: SignUpPageProps) {
+  const params = await searchParams;
+  const requestedType = Array.isArray(params?.accountType) ? params.accountType[0] : params?.accountType;
+  const defaultAccountType = requestedType === "tutor" || requestedType === "both" ? requestedType : "student";
+  const tutorIntent = defaultAccountType === "tutor";
   return (
     <section className="py-8 sm:py-12 lg:py-16">
       <Container>
@@ -29,10 +35,10 @@ export default function SignUpPage() {
           <div className="px-5 py-8 sm:px-9 sm:py-10 lg:px-10">
             <div className="mx-auto max-w-xl">
               <p className="text-sm font-medium text-primary">Get started with TutorMatch</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Create your student account</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Add your details to get set up with your campus community.</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{tutorIntent ? "Create your tutor account" : "Create your account"}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tutorIntent ? "After this sign-up preview, you can continue to the tutor application." : "Add your details to get set up with your campus community."}</p>
 
-              <SignUpForm />
+              <SignUpForm defaultAccountType={defaultAccountType} />
             </div>
           </div>
         </div>

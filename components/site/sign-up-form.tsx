@@ -10,17 +10,20 @@ import { pentecostProgrammeGroups } from "@/lib/programmes";
 const fieldClass = "grid gap-1.5 text-sm font-medium";
 const selectClass = "h-11 w-full rounded-md border bg-background px-3.5 text-sm text-foreground";
 
-export function SignUpForm() {
+export function SignUpForm({ defaultAccountType = "student" }: { defaultAccountType?: "student" | "tutor" | "both" }) {
+  const formRef = useRef<HTMLFormElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [fileName, setFileName] = useState("");
   const [notice, setNotice] = useState("");
+  const [nextStep, setNextStep] = useState<"/become-a-tutor" | "/tutors" | "">("");
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     setFileName(event.target.files?.[0]?.name ?? "");
     setNotice("");
+    setNextStep("");
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -34,12 +37,17 @@ export function SignUpForm() {
       return;
     }
 
-    setNotice("The sign-up screen is ready, but account creation is not connected yet. Your details were not sent or saved.");
+    const accountType = new FormData(event.currentTarget).get("accountType");
+    const wantsToTutor = accountType === "tutor" || accountType === "both";
+    setNextStep(wantsToTutor ? "/become-a-tutor" : "/tutors");
+    setNotice(wantsToTutor
+      ? "Your sign-up preview is ready. No account was created or details sent. If you continue, your name, programme, and level will carry into the tutor application preview on this device."
+      : "Your sign-up preview is ready. No account was created and your details were not sent or saved. Continue to the student tutor directory preview.");
   };
 
   return (
     <>
-      <form onSubmit={handleSubmit} noValidate={false}>
+      <form ref={formRef} onSubmit={handleSubmit} onChange={() => { if (notice) { setNotice(""); setNextStep(""); } }} noValidate={false}>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           <label className={fieldClass} htmlFor="full-name">Full name<Input id="full-name" name="fullName" autoComplete="name" placeholder="e.g. Ama Mensah" required /></label>
           <label className={fieldClass} htmlFor="email">Email address<Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
@@ -67,7 +75,8 @@ export function SignUpForm() {
             <select id="academic-level" name="academicLevel" defaultValue="" className={selectClass} required><option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option></select>
           </label>
           <label className={fieldClass} htmlFor="account-type">Account type
-            <select id="account-type" name="accountType" defaultValue="student" className={selectClass} required><option value="student">Student</option><option value="tutor">Tutor</option><option value="both">Student and tutor</option></select>
+            <select id="account-type" name="accountType" defaultValue={defaultAccountType} className={selectClass} required><option value="student">Student</option><option value="tutor">Tutor</option><option value="both">Student and tutor</option></select>
+            <span className="text-xs font-normal leading-relaxed text-muted-foreground">Choose Student to find a tutor. Choose Tutor or Student and tutor to continue to the tutor application.</span>
           </label>
           <label className={`${fieldClass} sm:col-span-2`} htmlFor="student-id-card">Student ID card
             <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50">
@@ -79,7 +88,11 @@ export function SignUpForm() {
           <label className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground sm:col-span-2"><input type="checkbox" required className="mt-1 size-4 accent-primary" /><span>I confirm these details match my student records.</span></label>
         </div>
 
-        {notice && <p role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground">{notice}</p>}
+        {notice && <div role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground"><p>{notice}</p>{nextStep && <Link href={nextStep} onClick={() => {
+          if (nextStep !== "/become-a-tutor" || !formRef.current) return;
+          const values = new FormData(formRef.current);
+          sessionStorage.setItem("tutormatch:tutor-signup-preview", JSON.stringify({ name: values.get("fullName"), programme: values.get("programme"), level: values.get("academicLevel") }));
+        }} className="mt-3 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">{nextStep === "/become-a-tutor" ? "Continue to tutor application" : "Continue to find a tutor"}<ArrowRight className="size-4" aria-hidden="true" /></Link>}</div>}
         <button type="submit" className={`${buttonStyles({ size: "lg" })} mt-6 w-full`}>
           Create account <ArrowRight className="size-4" aria-hidden="true" />
         </button>

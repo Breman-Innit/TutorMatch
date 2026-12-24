@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock3, FileCheck2, Upload, Video, MapPin } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
@@ -31,6 +31,21 @@ export function TutorApplicationWizard() {
   const [availability, setAvailability] = useState("Afternoons · 12:00 PM–4:00 PM");
   const [grades, setGrades] = useState<Record<string, string>>({});
   const [resultsFile, setResultsFile] = useState("");
+
+  useEffect(() => {
+    const savedPreview = sessionStorage.getItem("tutormatch:tutor-signup-preview");
+    if (!savedPreview) return;
+    try {
+      const details = JSON.parse(savedPreview) as { name?: unknown; programme?: unknown; level?: unknown };
+      if (typeof details.name === "string") setName(details.name);
+      if (typeof details.programme === "string") setProgramme(details.programme);
+      if (typeof details.level === "string") setLevel(details.level);
+    } catch {
+      // Ignore an invalid browser preview value and let the applicant enter details here.
+    } finally {
+      sessionStorage.removeItem("tutormatch:tutor-signup-preview");
+    }
+  }, []);
 
   const courses = sampleCourses;
   const profileReady = Boolean(name.trim().length >= 2 && programme && level && bio.trim().length >= 20);
