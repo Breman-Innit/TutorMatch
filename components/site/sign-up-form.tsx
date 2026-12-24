@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, Upload } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { buttonStyles } from "@/components/ui/button";
+import { pentecostProgrammeGroups } from "@/lib/programmes";
 
 const fieldClass = "grid gap-1.5 text-sm font-medium";
 const selectClass = "h-11 w-full rounded-md border bg-background px-3.5 text-sm text-foreground";
@@ -52,7 +53,16 @@ export function SignUpForm() {
           <label className={fieldClass} htmlFor="university">University
             <select id="university" name="university" defaultValue="pentecost" className={selectClass} required><option value="pentecost">Pentecost University</option></select>
           </label>
-          <label className={fieldClass} htmlFor="programme">Programme<Input id="programme" name="programme" placeholder="e.g. BSc Computer Science" required /></label>
+          <label className={fieldClass} htmlFor="programme">Programme
+            <select id="programme" name="programme" defaultValue="" className={selectClass} required>
+              <option value="" disabled>Select your programme</option>
+              {pentecostProgrammeGroups.map((group) => (
+                <optgroup key={group.name} label={group.name}>
+                  {group.programmes.map((programme) => <option key={programme}>{programme}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <label className={fieldClass} htmlFor="academic-level">Academic level
             <select id="academic-level" name="academicLevel" defaultValue="" className={selectClass} required><option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option></select>
           </label>
