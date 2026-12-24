@@ -1,7 +1,7 @@
 export const navLinks = [
-  { label: "Find tutors", href: "/sign-in" },
+  { label: "Find tutors", href: "/tutors" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Become a tutor", href: "/#become-a-tutor" },
+  { label: "Become a tutor", href: "/become-a-tutor" },
   { label: "Help", href: "/#help" },
 ];
 
@@ -9,14 +9,14 @@ export const footerLinks = [
   {
     title: "Students",
     links: [
-      { label: "Find tutors", href: "/sign-in" },
+      { label: "Find tutors", href: "/tutors" },
       { label: "How it works", href: "/#how-it-works" },
     ],
   },
   {
     title: "Tutors",
     links: [
-      { label: "Become a tutor", href: "/#become-a-tutor" },
+      { label: "Become a tutor", href: "/become-a-tutor" },
       { label: "Earnings and payouts", href: "/help/payouts" },
       { label: "Tutor guidelines", href: "/help/guidelines" },
     ],
