@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Bell, BookOpen, CalendarDays, Clock3, CreditCard, MessageCircle, Star, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, Clock3, CreditCard, Star, UserRound } from "lucide-react";
 import { Container } from "@/components/site/container";
+import { MessageCenterPreview } from "@/components/site/message-center-preview";
+import { NotificationCenterPreview } from "@/components/site/notification-center-preview";
 import { buttonStyles } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -15,11 +17,11 @@ const sections = [
   { label: "Availability", href: "#availability" },
   { label: "Earnings", href: "#earnings" },
   { label: "Messages", href: "#messages" },
+  { label: "Notifications", href: "#notifications" },
+  { label: "Reviews", href: "#reviews" },
 ];
 
 const activitySections = [
-  { id: "messages", title: "Messages", detail: "Conversations with students would appear here.", icon: MessageCircle },
-  { id: "notifications", title: "Notifications", detail: "Application, booking, and payout updates would appear here.", icon: Bell },
   { id: "reviews", title: "Ratings and reviews", detail: "Verified reviews from completed sessions would appear here.", icon: Star },
 ];
 
@@ -47,8 +49,6 @@ export default function TutorDashboardPage() {
 
         <nav aria-label="Tutor dashboard sections" className="mt-6 flex flex-wrap gap-2 border-b pb-4">
           {sections.map((item) => <a key={item.href} href={item.href} className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{item.label}</a>)}
-          <a href="#notifications" className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Notifications</a>
-          <a href="#reviews" className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Reviews</a>
         </nav>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
@@ -90,7 +90,9 @@ export default function TutorDashboardPage() {
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Payment provider, commission, and payout rules are still undecided. No earnings or payouts are represented here.</p>
         </section>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-5 grid gap-5">
+          <MessageCenterPreview role="tutor" />
+          <NotificationCenterPreview role="tutor" />
           {activitySections.map((item) => {
             const Icon = item.icon;
             return <section key={item.id} id={item.id} aria-labelledby={`${item.id}-heading`} className="scroll-mt-24 rounded-xl border bg-background p-5">

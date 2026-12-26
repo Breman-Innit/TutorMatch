@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Bell, BookOpen, BadgeCheck, CalendarDays, CreditCard, MessageCircle, Search, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, CreditCard, Search, ShieldCheck, UserRound } from "lucide-react";
 import { Container } from "@/components/site/container";
+import { MessageCenterPreview } from "@/components/site/message-center-preview";
+import { NotificationCenterPreview } from "@/components/site/notification-center-preview";
 import { buttonStyles } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -86,15 +88,9 @@ export default function StudentDashboardPage() {
           </section>
         </div>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
-          <section id="messages" aria-labelledby="messages-heading" className="scroll-mt-24 rounded-xl border bg-background p-5">
-            <div className="flex items-center gap-3"><MessageCircle className="size-5 text-primary" aria-hidden="true" /><h2 id="messages-heading" className="font-semibold">Messages</h2></div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Conversations are not available in this preview. In the live dashboard, you’ll see messages with tutors here.</p>
-          </section>
-          <section id="notifications" aria-labelledby="notifications-heading" className="scroll-mt-24 rounded-xl border bg-background p-5">
-            <div className="flex items-center gap-3"><Bell className="size-5 text-primary" aria-hidden="true" /><h2 id="notifications-heading" className="font-semibold">Notifications</h2></div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">No notification feed is connected. Booking and verification updates would appear here.</p>
-          </section>
+        <div className="mt-5 grid gap-5">
+          <MessageCenterPreview role="student" />
+          <NotificationCenterPreview role="student" />
           <section id="payments" aria-labelledby="payments-heading" className="scroll-mt-24 rounded-xl border bg-background p-5">
             <div className="flex items-center gap-3"><CreditCard className="size-5 text-primary" aria-hidden="true" /><h2 id="payments-heading" className="font-semibold">Payments</h2></div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Payment history and refunds are not connected. No transactions have been made in this preview.</p>
