@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, Clock3, MapPin, Video } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, MapPin, ShieldCheck, Video } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { sampleCourses, type TutorPreview } from "@/lib/sample-data";
 
-type BookingStep = "details" | "review" | "confirmed";
+type BookingStep = "details" | "review";
 const durations = [1, 1.5, 2];
 
 export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
@@ -47,7 +48,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
     setStep("review");
   };
 
-  const stepNumber = step === "details" ? 1 : step === "review" ? 2 : 3;
+  const stepNumber = step === "details" ? 1 : 2;
 
   return (
     <aside className="h-fit rounded-xl border bg-background p-5 shadow-sm sm:p-6">
@@ -59,8 +60,17 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
         {step !== "details" && <button type="button" onClick={() => setStep("details")} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-primary/5">Edit</button>}
       </div>
 
-      <ol aria-label="Booking steps" className="mt-5 grid grid-cols-3 gap-2">
-        {["Details", "Review", "Preview"].map((label, index) => {
+      <div className="mt-5 flex gap-3 rounded-lg border border-amber-500/25 bg-amber-500/5 p-3.5">
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden="true" />
+        <div>
+          <p className="text-sm font-medium">Student verification is required to book</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">You can browse tutors and prepare session details here. This preview has no account status, so it cannot request or confirm a real booking.</p>
+          <Link href="/verification" className="mt-2 inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4">See verification steps<ArrowRight className="size-3.5" aria-hidden="true" /></Link>
+        </div>
+      </div>
+
+      <ol aria-label="Booking preview steps" className="mt-5 grid grid-cols-2 gap-2">
+        {["Session details", "Review"].map((label, index) => {
           const number = index + 1;
           const active = number === stepNumber;
           const complete = number < stepNumber;
@@ -149,7 +159,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
       {step === "review" && (
         <div className="mt-6">
           <h2 className="text-base font-semibold">Review your session</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Check the details and estimated cost before continuing.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Review the session details and estimated cost. A real booking requires verified student status.</p>
           <dl className="mt-5 divide-y border-y text-sm">
             <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Tutor</dt><dd className="text-right font-medium">{tutor.name}</dd></div>
             <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Course</dt><dd className="max-w-[65%] text-right font-medium">{course}{courseName && <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{courseName}</span>}</dd></div>
@@ -159,27 +169,19 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
             <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Rate</dt><dd className="text-right font-medium">GH₵{tutor.price} / hour</dd></div>
           </dl>
           <div className="mt-4 flex items-center justify-between text-base"><span className="font-medium">Estimated total</span><span className="text-xl font-semibold">GH₵{total}</span></div>
-          <button type="button" onClick={() => setStep("confirmed")} className={`${buttonStyles({ size: "lg" })} mt-5 w-full`}>
-            Continue to confirmation <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
+          <div className="mt-5 rounded-lg border border-amber-500/25 bg-amber-500/5 p-4">
+            <h3 className="text-sm font-semibold">Verify before requesting this session</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">This is only a booking preview. Student verification must be complete before a real session request can continue.</p>
+            <Link href="/verification" className={`${buttonStyles({ size: "lg" })} mt-4 w-full`}>
+              Continue to verification <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
           <button type="button" onClick={() => setStep("details")} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
             <ArrowLeft className="size-4" aria-hidden="true" /> Edit session details
           </button>
         </div>
       )}
 
-      {step === "confirmed" && (
-        <div className="mt-8 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary"><CheckCircle2 className="size-6" aria-hidden="true" /></span>
-          <h2 className="mt-4 text-lg font-semibold">Booking preview ready</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Your {duration}-hour {course} session with {tutor.name} is ready to review. No session has been requested or saved.</p>
-          <div className="mt-5 rounded-lg bg-muted/60 px-4 py-3 text-left text-sm">
-            <p className="flex items-center gap-2"><CalendarDays className="size-4 text-primary" aria-hidden="true" />{selectedDateLabel} · {formatTime(time)}</p>
-            <p className="mt-2 flex items-center gap-2">{format === "Online" ? <Video className="size-4 text-primary" aria-hidden="true" /> : <MapPin className="size-4 text-primary" aria-hidden="true" />}{format} · GH₵{total}</p>
-          </div>
-          <button type="button" onClick={() => setStep("details")} className="mt-5 text-sm font-medium text-primary underline underline-offset-4">Edit booking details</button>
-        </div>
-      )}
     </aside>
   );
 }
