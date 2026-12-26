@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BookOpen, ClipboardList, CreditCard, FileCheck2, History, MessageSquareWarning, Scale, ShieldAlert, Users } from "lucide-react";
 import { Container } from "@/components/site/container";
+import { AdminReviewPreview } from "@/components/site/admin-review-preview";
 
 export const metadata: Metadata = {
   title: "Administrator dashboard",
@@ -65,7 +66,10 @@ export default function AdminDashboardPage() {
 
         <nav aria-label="Administrator dashboard sections" className="mt-8 flex flex-wrap gap-2 border-y py-4">
           {sections.map((section) => <a key={section.id} href={`#${section.id}`} className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{section.title}</a>)}
+          <a href="#sample-review" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Interactive sample review</a>
         </nav>
+
+        <AdminReviewPreview />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {sections.map((section) => {
