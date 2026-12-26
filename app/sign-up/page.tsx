@@ -5,8 +5,8 @@ import { Container } from "@/components/site/container";
 import { SignUpForm } from "@/components/site/sign-up-form";
 
 export const metadata: Metadata = {
-  title: "Create your student account",
-  description: "Create a TutorMatch account for Pentecost University peer tutoring.",
+  title: "Create your TutorMatch account",
+  description: "Create one TutorMatch account to find peer tutors, apply to tutor, or do both at Pentecost University.",
 };
 
 export default function SignUpPage() {
@@ -29,8 +29,8 @@ export default function SignUpPage() {
           <div className="px-5 py-8 sm:px-9 sm:py-10 lg:px-10">
             <div className="mx-auto max-w-xl">
               <p className="text-sm font-medium text-primary">Get started with TutorMatch</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Create your student account</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Add your details to get set up with your campus community.</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Create your account</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Choose how you plan to use TutorMatch. You can use one account as a student and a tutor.</p>
 
               <SignUpForm />
             </div>

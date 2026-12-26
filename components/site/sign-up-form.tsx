@@ -9,6 +9,11 @@ import { pentecostProgrammeGroups } from "@/lib/programmes";
 
 const fieldClass = "grid gap-1.5 text-sm font-medium";
 const selectClass = "h-11 w-full rounded-md border bg-background px-3.5 text-sm text-foreground";
+const accountTypes = [
+  { value: "student", label: "Student", description: "Find tutors and book sessions." },
+  { value: "tutor", label: "Tutor", description: "Apply to teach approved courses." },
+  { value: "both", label: "Both", description: "Use one account for both roles." },
+] as const;
 
 export function SignUpForm() {
   const passwordRef = useRef<HTMLInputElement>(null);
@@ -17,6 +22,7 @@ export function SignUpForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [fileName, setFileName] = useState("");
   const [notice, setNotice] = useState("");
+  const [accountType, setAccountType] = useState<(typeof accountTypes)[number]["value"]>("student");
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     setFileName(event.target.files?.[0]?.name ?? "");
@@ -34,7 +40,7 @@ export function SignUpForm() {
       return;
     }
 
-    setNotice("Your student account preview is ready. No account was created and your details were not sent or saved.");
+    setNotice(`Your ${accountType} account setup preview is ready. No account was created and your details were not sent or saved.`);
   };
 
   return (
@@ -43,6 +49,18 @@ export function SignUpForm() {
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           <label className={fieldClass} htmlFor="full-name">Full name<Input id="full-name" name="fullName" autoComplete="name" placeholder="e.g. Ama Mensah" required /></label>
           <label className={fieldClass} htmlFor="email">Email address<Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+          <fieldset className="sm:col-span-2">
+            <legend className="text-sm font-medium">How will you use TutorMatch?</legend>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">One account can support both roles. Student verification is required before booking or applying to tutor.</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {accountTypes.map((type) => (
+                <label key={type.value} className={`flex cursor-pointer gap-3 rounded-lg border p-3 transition-colors ${accountType === type.value ? "border-primary bg-primary/5" : "hover:bg-muted/50"}`}>
+                  <input type="radio" name="accountType" value={type.value} checked={accountType === type.value} onChange={() => setAccountType(type.value)} className="mt-1 size-4 accent-primary" />
+                  <span><span className="block text-sm font-medium">{type.label}</span><span className="mt-0.5 block text-xs font-normal leading-relaxed text-muted-foreground">{type.description}</span></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <label className={fieldClass} htmlFor="password">Password
             <span className="relative block"><Input ref={passwordRef} id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="Create a password" required className="pr-12" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"><Eye className={showPassword ? "hidden" : "size-4"} aria-hidden="true" /><EyeOff className={showPassword ? "size-4" : "hidden"} aria-hidden="true" /></button></span>
           </label>
@@ -76,7 +94,13 @@ export function SignUpForm() {
           <label className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground sm:col-span-2"><input type="checkbox" required className="mt-1 size-4 accent-primary" /><span>I confirm these details match my student records.</span></label>
         </div>
 
-        {notice && <div role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground">{notice}<Link href="/tutors" className="mt-3 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">Continue to find a tutor<ArrowRight className="size-4" aria-hidden="true" /></Link></div>}
+        {notice && <div role="status" className="mt-5 rounded-md border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-foreground">
+          <p>{notice} Student identity verification is the next step before booking or applying to tutor.</p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/verification" className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">Preview student verification<ArrowRight className="size-4" aria-hidden="true" /></Link>
+            <Link href="/tutors" className="inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">Browse tutors first</Link>
+          </div>
+        </div>}
         <button type="submit" className={`${buttonStyles({ size: "lg" })} mt-6 w-full`}>
           Create account <ArrowRight className="size-4" aria-hidden="true" />
         </button>

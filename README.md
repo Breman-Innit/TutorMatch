@@ -22,4 +22,13 @@ Next.js (App Router), React, TypeScript, Tailwind CSS v4 (tokens in `app/globals
 - `lib/`: helpers, nav links, placeholder data (`sample-data.ts`)
 
 ## Built so far
-- Home page
+- Responsive home page and shared site layout
+- Student sign-up and sign-in UI
+- Student verification UI
+- Tutor application wizard UI
+- Tutor discovery, profile, and booking previews using sample data
+
+These are frontend prototypes; most flows do not yet persist data or perform real authentication, verification, applications, or bookings.
+
+## Project plan
+See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) for the requirements-to-progress review, current milestone, decisions still open, and development order. Keep that plan updated as implementation and product decisions progress.
