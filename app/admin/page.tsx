@@ -6,6 +6,7 @@ import { AdminReviewPreview } from "@/components/site/admin-review-preview";
 import { AdminCatalogueReviewPreview } from "@/components/site/admin-catalogue-review-preview";
 import { AdminCatalogueManagerPreview } from "@/components/site/admin-catalogue-manager-preview";
 import { AdminUserAuditPreview } from "@/components/site/admin-user-audit-preview";
+import { AdminBookingDisputePreview } from "@/components/site/admin-booking-dispute-preview";
 
 export const metadata: Metadata = {
   title: "Administrator dashboard",
@@ -73,12 +74,14 @@ export default function AdminDashboardPage() {
           <a href="#catalogue-review" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Sample course suggestion</a>
           <a href="#catalogue-management" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Catalogue management</a>
           <a href="#user-management" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Users and audit</a>
+          <a href="#booking-disputes" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Bookings and disputes</a>
         </nav>
 
         <AdminReviewPreview />
         <AdminCatalogueReviewPreview />
         <AdminCatalogueManagerPreview />
         <AdminUserAuditPreview />
+        <AdminBookingDisputePreview />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {sections.map((section) => {
