@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play, Sparkles } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buttonStyles } from "@/components/ui/button";
 import { ease } from "@/lib/motion";
@@ -20,12 +20,15 @@ const slides = [
 
 export function HeroSlider() {
   const [active, setActive] = useState(0);
+  const [manualAutoAdvance, setManualAutoAdvance] = useState<boolean | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const autoAdvance = manualAutoAdvance ?? !prefersReducedMotion;
 
   useEffect(() => {
+    if (!autoAdvance) return;
     const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [autoAdvance]);
 
   const move = (direction: number) => setActive((current) => (current + direction + slides.length) % slides.length);
   const slide = slides[active];
@@ -70,11 +73,14 @@ export function HeroSlider() {
 
         <div className="absolute bottom-6 right-6 flex items-center gap-3 sm:bottom-10 sm:right-10 lg:right-16">
           <span className="mr-2 hidden text-sm tabular-nums text-white/80 sm:inline">0{active + 1} <span className="text-white/45">/ 0{slides.length}</span></span>
-          {slides.map((item, index) => <button key={item.image} type="button" aria-label={`Show slide ${index + 1}`} aria-current={active === index} onClick={() => setActive(index)} className="group flex h-8 items-center focus-visible:outline-white">
+          {slides.map((item, index) => <button key={item.image} type="button" aria-label={`Show slide ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)} className="group flex h-8 items-center focus-visible:outline-white">
             <span className="relative h-1 w-7 overflow-hidden rounded-full bg-white/45 transition-all group-hover:bg-white/70 sm:w-10" aria-hidden="true">
-              {active === index && <motion.span key={`progress-${active}`} className="absolute inset-y-0 left-0 rounded-full bg-white" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 6, ease: "linear" }} />}
+              {autoAdvance && active === index && <motion.span key={`progress-${active}`} className="absolute inset-y-0 left-0 rounded-full bg-white" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 6, ease: "linear" }} />}
             </span>
           </button>)}
+          <button type="button" aria-label={autoAdvance ? "Pause slides" : "Play slides"} aria-pressed={autoAdvance} onClick={() => setManualAutoAdvance(!autoAdvance)} className="ml-1 flex size-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15">
+            {autoAdvance ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+          </button>
           <button type="button" aria-label="Previous slide" onClick={() => move(-1)} className="ml-2 flex size-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15"><ArrowLeft className="size-4" /></button>
           <button type="button" aria-label="Next slide" onClick={() => move(1)} className="flex size-10 items-center justify-center rounded-full bg-white text-slate-900 transition-transform hover:scale-105"><ArrowRight className="size-4" /></button>
         </div>

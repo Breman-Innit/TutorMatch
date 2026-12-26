@@ -85,7 +85,7 @@ export function SignUpForm() {
             <select id="academic-level" name="academicLevel" defaultValue="" className={selectClass} required><option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option></select>
           </label>
           <label className={`${fieldClass} sm:col-span-2`} htmlFor="student-id-card">Student ID card
-            <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50">
+            <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <Upload className="size-5 shrink-0 text-primary" aria-hidden="true" />
               <span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{fileName || "Choose an image to attach"}</span><span className="mt-0.5 block text-xs font-normal">JPG or PNG</span></span>
               <input id="student-id-card" name="studentIdCard" type="file" accept="image/jpeg,image/png" required onChange={handleFile} className="absolute inset-0 cursor-pointer opacity-0" aria-label="Choose student ID card image" />

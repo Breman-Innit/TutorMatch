@@ -167,8 +167,8 @@ export function TutorApplicationWizard() {
           {step === 3 && <div className="grid gap-7 lg:grid-cols-2">
             <div>
               <label className={fieldClass} htmlFor="tutor-rate">Your tutoring rate
-                <span className="relative block"><span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-muted-foreground">GH₵</span><Input id="tutor-rate" type="number" min="1" max="1000" step="1" value={rate} onChange={(event) => setRate(event.target.value)} className="pl-12" required /></span>
-                <span className="text-xs font-normal text-muted-foreground">Per hour. Students will see this before booking.</span>
+                <span className="relative block"><span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-muted-foreground">GH₵</span><Input id="tutor-rate" type="number" step="any" value={rate} onChange={(event) => setRate(event.target.value)} className="pl-12" required /></span>
+                <span className="text-xs font-normal text-muted-foreground">Per hour. Price limits have not been set in this preview.</span>
               </label>
               <fieldset className="mt-6">
                 <legend className="text-sm font-medium">How can you meet students?</legend>
@@ -212,7 +212,7 @@ export function TutorApplicationWizard() {
               </label>)}
             </div>
             <label className={`${fieldClass} mt-5`} htmlFor="results-upload">Academic results document
-              <span className="relative flex min-h-24 cursor-pointer items-center gap-4 rounded-lg border border-dashed px-4 py-4 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50">
+              <span className="relative flex min-h-24 cursor-pointer items-center gap-4 rounded-lg border border-dashed px-4 py-4 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Upload className="size-5" aria-hidden="true" /></span>
                 <span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{resultsFile || "Choose a transcript or results file"}</span><span className="mt-1 block text-xs font-normal">PDF, JPG, or PNG · One file covering your selected courses</span></span>
                 <input id="results-upload" type="file" accept="application/pdf,image/jpeg,image/png" onChange={handleFile} className="absolute inset-0 cursor-pointer opacity-0" aria-label="Choose academic results document" />

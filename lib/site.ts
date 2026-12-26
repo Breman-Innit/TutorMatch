@@ -9,6 +9,7 @@ export const footerLinks = [
   {
     title: "Students",
     links: [
+      { label: "Student dashboard", href: "/dashboard" },
       { label: "Find tutors", href: "/tutors" },
       { label: "How it works", href: "/#how-it-works" },
     ],
@@ -17,8 +18,8 @@ export const footerLinks = [
     title: "Tutors",
     links: [
       { label: "Become a tutor", href: "/become-a-tutor" },
-      { label: "Earnings and payouts", href: "/help/payouts" },
-      { label: "Tutor guidelines", href: "/help/guidelines" },
+      { label: "Tutor dashboard", href: "/tutor-dashboard" },
+      { label: "Earnings preview", href: "/tutor-dashboard#earnings" },
     ],
   },
   {

@@ -32,7 +32,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
     const [hours, minutes] = slot.split(":").map(Number);
     const slotDate = new Date(selectedDay!.date);
     slotDate.setUTCHours(hours, minutes, 0, 0);
-    return slotDate.getTime() > Date.now() && hours * 60 + minutes + duration * 60 <= 18 * 60;
+    return slotDate.getTime() > Date.now();
   });
   const formatTime = (slot: string) => {
     const [hours, minutes] = slot.split(":").map(Number);
@@ -122,7 +122,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
                   const [hours, minutes] = slot.split(":").map(Number);
                   const slotDate = new Date(option.date);
                   slotDate.setUTCHours(hours, minutes, 0, 0);
-                  return slotDate.getTime() > Date.now() && hours * 60 + minutes + duration * 60 <= 18 * 60;
+                  return slotDate.getTime() > Date.now();
                 });
                 const unavailable = timesForDay.length === 0;
                 return <button key={option.dayOffset} type="button" disabled={unavailable} aria-label={`${option.weekday}, ${option.dateLabel}${unavailable ? ", no times available" : ""}`} aria-pressed={selectedDayOffset === option.dayOffset} onClick={() => { setSelectedDayOffset(option.dayOffset); setTime(""); }} className={`min-h-16 rounded-md border px-1.5 py-2 text-center disabled:cursor-not-allowed disabled:opacity-40 ${selectedDayOffset === option.dayOffset ? "border-primary bg-primary/5 text-primary" : "hover:bg-muted"}`}>
@@ -131,7 +131,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
                 </button>
               })}
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Times are shown in Ghana time (GMT). Sessions must finish by 6:00 PM; past times are hidden.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Times are shown in Ghana time (GMT). Past sample times are hidden.</p>
           </fieldset>
 
           <fieldset className="mt-5">

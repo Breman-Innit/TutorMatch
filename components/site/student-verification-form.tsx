@@ -82,7 +82,7 @@ export function StudentVerificationForm() {
                   </label>
                   <label htmlFor="id-card" className={`${fieldClass} sm:col-span-2`}>
                     Student ID card image
-                    <span className="relative flex min-h-24 cursor-pointer items-center gap-4 rounded-lg border border-dashed px-4 py-4 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50">
+                    <span className="relative flex min-h-24 cursor-pointer items-center gap-4 rounded-lg border border-dashed px-4 py-4 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Upload className="size-5" aria-hidden="true" /></span>
                       <span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{fileName || "Choose a photo or scan"}</span><span className="mt-1 block text-xs font-normal">JPG or PNG</span></span>
                       <input id="id-card" name="idCard" type="file" accept="image/jpeg,image/png" required onChange={handleFile} className="absolute inset-0 cursor-pointer opacity-0" aria-label="Choose student ID card image" />
