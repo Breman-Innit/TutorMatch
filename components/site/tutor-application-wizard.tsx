@@ -112,13 +112,15 @@ export function TutorApplicationWizard() {
         <div className="min-h-[380px] px-5 py-6 sm:px-8 sm:py-8">
           {step === 0 && <div>
             <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 text-sm leading-relaxed">
-              <p className="font-medium">Use your existing TutorMatch account</p>
-              <p className="mt-1 text-muted-foreground">Students must have approved identity verification before applying to tutor. The application would use details from that same account; this preview cannot check verification status.</p>
+              <p className="font-medium">Continue with your existing TutorMatch account</p>
+              <p className="mt-1 text-muted-foreground">In the full flow, sign in and your existing student details will be used here without asking you to enter them again. Approved student verification is required before applying. This preview cannot check verification status or load a saved profile.</p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
+                <Link href="/sign-in?next=%2Fbecome-a-tutor" className="text-primary underline underline-offset-4">Sign in to continue</Link>
                 <Link href="/verification" className="text-primary underline underline-offset-4">Review verification steps</Link>
-                <Link href="/sign-up" className="text-primary underline underline-offset-4">Create an account first</Link>
+                <Link href="/sign-up" className="text-primary underline underline-offset-4">New to TutorMatch? Create an account</Link>
               </div>
             </div>
+            <p className="mt-4 rounded-lg bg-muted/50 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">Preview mode has no connected account profile, so the fields below are sample inputs for exploring the application steps. A signed-in user would see their existing details here.</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className={fieldClass} htmlFor="tutor-name">Full name<Input id="tutor-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name as it appears on your results" required /></label>
               <label className={fieldClass} htmlFor="tutor-email">Email address<Input id="tutor-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></label>

@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   description: "Sign in to your TutorMatch account.",
 };
 
-export default function SignInPage() {
+type SignInPageProps = { searchParams: Promise<{ next?: string | string[] }> };
+
+export default async function SignInPage({ searchParams }: SignInPageProps) {
+  const params = await searchParams;
+  const requestedPath = Array.isArray(params.next) ? params.next[0] : params.next;
+  const nextPath = requestedPath === "/become-a-tutor" ? requestedPath : "/tutors";
+
   return (
     <section className="py-8 sm:py-12 lg:py-16">
       <Container>
@@ -30,10 +36,10 @@ export default function SignInPage() {
           <div className="flex items-center px-5 py-10 sm:px-9 sm:py-12 lg:px-12">
             <div className="mx-auto w-full max-w-md">
               <p className="text-sm font-medium text-primary">Welcome back</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Sign in to TutorMatch</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Use the email address connected to your account.</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{nextPath === "/become-a-tutor" ? "Sign in to continue your application" : "Sign in to TutorMatch"}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{nextPath === "/become-a-tutor" ? "After sign-in, you’ll return to the tutor application. In the full flow, your existing student profile will be used." : "Use the email address connected to your account."}</p>
 
-              <SignInForm />
+              <SignInForm nextPath={nextPath} />
               <p className="mt-6 text-center text-sm text-muted-foreground">New to TutorMatch? <Link href="/sign-up" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Create an account</Link></p>
             </div>
           </div>

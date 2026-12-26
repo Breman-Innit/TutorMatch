@@ -6,13 +6,13 @@ import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { buttonStyles } from "@/components/ui/button";
 
-export function SignInForm() {
+export function SignInForm({ nextPath = "/tutors" }: { nextPath?: string }) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    router.push("/tutors");
+    router.push(nextPath);
   };
 
   return (
