@@ -7,6 +7,7 @@ import { ArrowRight, BadgeCheck, Clock3, MapPin, Search, Star, Video, X } from "
 import { sampleCourses, type TutorPreview } from "@/lib/sample-data";
 import { Input } from "@/components/ui/input";
 import { pentecostProgrammeGroups } from "@/lib/programmes";
+import { CourseSuggestionForm } from "@/components/site/course-suggestion-form";
 
 const selectClass = "h-11 w-full rounded-md border bg-background px-3 text-sm text-foreground";
 const avatarColors = ["bg-sky-100 text-sky-800", "bg-amber-100 text-amber-800", "bg-emerald-100 text-emerald-800", "bg-violet-100 text-violet-800", "bg-rose-100 text-rose-800", "bg-cyan-100 text-cyan-800"];
@@ -171,6 +172,8 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
           ))}
         </div>
       </div>
+
+      <div className="mt-4"><CourseSuggestionForm /></div>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div>
