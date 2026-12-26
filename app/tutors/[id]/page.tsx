@@ -28,6 +28,8 @@ export default async function TutorProfilePage({ params }: PageProps) {
           <ArrowLeft className="size-4" aria-hidden="true" /> Back to tutors
         </Link>
 
+        <p className="mt-4 rounded-lg border bg-muted/30 px-4 py-3 text-xs leading-relaxed text-muted-foreground">Sample tutor profile: course approvals, reviews, rates, and available times are preview data, not live records.</p>
+
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
           <div className="grid gap-6">
             <section className="rounded-xl border bg-background p-5 sm:p-7">
@@ -37,7 +39,7 @@ export default async function TutorProfilePage({ params }: PageProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-primary">Student tutor</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2"><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tutor.name}</h1><BadgeCheck className="size-5 text-primary" aria-label="Course verified tutor" /></div>
+                  <div className="mt-1 flex flex-wrap items-center gap-2"><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tutor.name}</h1><BadgeCheck className="size-5 text-primary" aria-label="Sample course approval" /></div>
                   <p className="mt-1 text-sm text-muted-foreground">{tutor.programme} · Level {tutor.level}</p>
                   <p className="mt-3 flex items-center gap-1.5 text-sm"><Star className="size-4 fill-amber-400 text-amber-400" aria-hidden="true" /><span className="font-medium">{tutor.rating.toFixed(1)}</span><span className="text-muted-foreground">from {tutor.reviews} student reviews</span></p>
                 </div>
@@ -50,7 +52,7 @@ export default async function TutorProfilePage({ params }: PageProps) {
 
             <section className="rounded-xl border bg-background p-5 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div><h2 className="text-base font-semibold">Course approvals</h2><p className="mt-1 text-sm text-muted-foreground">This tutor has been approved to help with these courses.</p></div>
+                <div><h2 className="text-base font-semibold">Sample course approvals</h2><p className="mt-1 text-sm text-muted-foreground">Example courses this tutor is approved to help with.</p></div>
                 <BadgeCheck className="size-5 text-primary" aria-hidden="true" />
               </div>
               <ul className="mt-5 divide-y border-y">

@@ -64,7 +64,7 @@ export function TutorBookingPanel({ tutor }: { tutor: TutorPreview }) {
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden="true" />
         <div>
           <p className="text-sm font-medium">Student verification is required to book</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">You can browse tutors and prepare session details here. This preview has no account status, so it cannot request or confirm a real booking.</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">You can browse tutors and prepare session details here. Rates and times are sample data. This preview has no account status, so it cannot request or confirm a real booking.</p>
           <Link href="/verification" className="mt-2 inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4">See verification steps<ArrowRight className="size-3.5" aria-hidden="true" /></Link>
         </div>
       </div>

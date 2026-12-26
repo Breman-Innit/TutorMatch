@@ -34,6 +34,8 @@ export default async function TutorsPage({ searchParams }: TutorsPageProps) {
           <span>See rates before you book</span>
         </div>
 
+        <p className="mt-4 rounded-lg border bg-muted/30 px-4 py-3 text-xs leading-relaxed text-muted-foreground">Preview data: tutor profiles, course approvals, ratings, rates, and availability are examples. They are not live listings.</p>
+
         <div className="mt-6">
           <TutorDirectory tutors={sampleTutors} initialQuery={getValue(params.q)} initialProgramme={getValue(params.programme)} initialCourse={getValue(params.course)} />
         </div>

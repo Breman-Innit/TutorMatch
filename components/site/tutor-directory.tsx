@@ -57,15 +57,15 @@ function getMatchScore(tutor: TutorPreview, query: string) {
   if (!terms.every((term) => words.some((word) => isCloseWord(term, word)))) return -1;
 
   let score = terms.length * 5;
-  if (fields.name === normalizedQuery) score += 120;
-  else if (fields.name.startsWith(normalizedQuery)) score += 90;
-  else if (fields.name.includes(normalizedQuery)) score += 65;
-  if (fields.programme === normalizedQuery) score += 100;
-  else if (fields.programme.startsWith(normalizedQuery)) score += 75;
-  else if (fields.programme.includes(normalizedQuery)) score += 50;
-  if (fields.courses.some((field) => field === normalizedQuery)) score += 115;
-  else if (fields.courses.some((field) => field.startsWith(normalizedQuery))) score += 85;
-  else if (fields.courses.some((field) => field.includes(normalizedQuery))) score += 60;
+  if (fields.courses.some((field) => field === normalizedQuery)) score += 120;
+  else if (fields.courses.some((field) => field.startsWith(normalizedQuery))) score += 100;
+  else if (fields.courses.some((field) => field.includes(normalizedQuery))) score += 80;
+  if (fields.programme === normalizedQuery) score += 55;
+  else if (fields.programme.startsWith(normalizedQuery)) score += 45;
+  else if (fields.programme.includes(normalizedQuery)) score += 35;
+  if (fields.name === normalizedQuery) score += 30;
+  else if (fields.name.startsWith(normalizedQuery)) score += 20;
+  else if (fields.name.includes(normalizedQuery)) score += 10;
   return score;
 }
 
@@ -75,6 +75,9 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
   const [course, setCourse] = useState(initialCourse);
   const [format, setFormat] = useState("");
   const [availability, setAvailability] = useState("");
+  const [minimumRate, setMinimumRate] = useState("");
+  const [maximumRate, setMaximumRate] = useState("");
+  const [minimumRating, setMinimumRating] = useState("");
   const [sort, setSort] = useState("relevance");
 
   const filteredTutors = useMemo(() => {
@@ -84,15 +87,21 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
           && (!programme || tutor.programme === programme)
           && (!course || tutor.courses.includes(course))
           && (!format || tutor.formats.includes(format as "Online" | "In person"))
-          && (!availability || tutor.availability === availability);
+          && (!availability || tutor.availability === availability)
+          && (!minimumRate || tutor.price >= Number(minimumRate))
+          && (!maximumRate || tutor.price <= Number(maximumRate))
+          && (!minimumRating || tutor.rating >= Number(minimumRating));
       })
       .sort((a, b) => {
         if (sort === "price") return a.price - b.price || b.rating - a.rating;
         if (sort === "reviews") return b.reviews - a.reviews || b.rating - a.rating;
         if (sort === "rating") return b.rating - a.rating || b.reviews - a.reviews;
-        return getMatchScore(b, query) - getMatchScore(a, query) || b.rating - a.rating || b.reviews - a.reviews;
+        return getMatchScore(b, query) - getMatchScore(a, query)
+          || (a.availability === "Today" ? 0 : 1) - (b.availability === "Today" ? 0 : 1)
+          || b.rating - a.rating
+          || b.reviews - a.reviews;
       });
-  }, [availability, course, format, programme, query, sort, tutors]);
+  }, [availability, course, format, maximumRate, minimumRating, minimumRate, programme, query, sort, tutors]);
 
   const clearFilters = () => {
     setQuery("");
@@ -100,8 +109,14 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
     setCourse("");
     setFormat("");
     setAvailability("");
+    setMinimumRate("");
+    setMaximumRate("");
+    setMinimumRating("");
     setSort("relevance");
   };
+
+  const hasFilters = Boolean(query || programme || course || format || availability || minimumRate || maximumRate || minimumRating);
+  const invalidRateRange = Boolean(minimumRate && maximumRate && Number(minimumRate) > Number(maximumRate));
 
   return (
     <>
@@ -136,7 +151,17 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
           <select id="availability-filter" value={availability} onChange={(event) => setAvailability(event.target.value)} className={selectClass}>
             <option value="">Any availability</option><option>Today</option><option>This week</option>
           </select>
+          <label className="grid gap-1 text-xs font-medium text-muted-foreground" htmlFor="minimum-rate">Minimum rate (GH₵/hour)
+            <Input id="minimum-rate" type="number" min="0" step="1" value={minimumRate} onChange={(event) => setMinimumRate(event.target.value)} placeholder="Any" className="h-11" />
+          </label>
+          <label className="grid gap-1 text-xs font-medium text-muted-foreground" htmlFor="maximum-rate">Maximum rate (GH₵/hour)
+            <Input id="maximum-rate" type="number" min="0" step="1" value={maximumRate} onChange={(event) => setMaximumRate(event.target.value)} placeholder="Any" className="h-11" />
+          </label>
+          <label className="grid gap-1 text-xs font-medium text-muted-foreground" htmlFor="minimum-rating">Minimum rating
+            <Input id="minimum-rating" type="number" min="0" max="5" step="0.1" value={minimumRating} onChange={(event) => setMinimumRating(event.target.value)} placeholder="Any" className="h-11" />
+          </label>
         </div>
+        {invalidRateRange && <p role="status" className="mt-2 text-xs text-destructive">Minimum rate must be less than or equal to maximum rate.</p>}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
           <span className="mr-1 text-xs font-medium text-muted-foreground">Popular:</span>
           {["ACCT 201", "CSC 205", "ECON 101", "MATH 151"].map((code) => (
@@ -150,10 +175,10 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">Tutors for your courses</h2>
-          <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{filteredTutors.length} {filteredTutors.length === 1 ? "tutor" : "tutors"} available</p>
+          <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{filteredTutors.length} sample {filteredTutors.length === 1 ? "tutor" : "tutors"} match</p>
         </div>
         <div className="flex items-center gap-2">
-          {(query || programme || course || format || availability) && <button type="button" onClick={clearFilters} className="inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /> Clear filters</button>}
+          {hasFilters && <button type="button" onClick={clearFilters} className="inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" aria-hidden="true" /> Clear filters</button>}
           <label className="sr-only" htmlFor="sort-tutors">Sort tutors</label>
           <select id="sort-tutors" value={sort} onChange={(event) => setSort(event.target.value)} className="h-10 rounded-md border bg-background px-3 text-sm">
             <option value="relevance">Best match</option><option value="rating">Top rated</option><option value="price">Lowest rate</option><option value="reviews">Most reviewed</option>
@@ -171,7 +196,7 @@ export function TutorDirectory({ tutors, initialQuery = "", initialProgramme = "
                   <Image src={tutor.photo} alt={tutor.name} fill sizes="48px" className="object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5"><h3 className="truncate font-semibold">{tutor.name}</h3><BadgeCheck className="size-4 shrink-0 text-primary" aria-label="Course verified tutor" /></div>
+                  <div className="flex items-center gap-1.5"><h3 className="truncate font-semibold">{tutor.name}</h3><BadgeCheck className="size-4 shrink-0 text-primary" aria-label="Sample course approval" /></div>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">{tutor.programme} · Level {tutor.level}</p>
                   <p className="mt-2 flex items-center gap-1 text-sm"><Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" /><span className="font-medium">{tutor.rating.toFixed(1)}</span><span className="text-muted-foreground">({tutor.reviews} reviews)</span></p>
                 </div>

@@ -41,4 +41,5 @@ export const sampleCourses: CoursePreview[] = [
   { code: "ECON 101", name: "Principles of Microeconomics", programme: "Economics", tutors: 9 },
   { code: "MATH 151", name: "Calculus I", programme: "Mathematics", tutors: 7 },
   { code: "STAT 210", name: "Statistics for Business", programme: "Business Administration", tutors: 5 },
+  { code: "THEO 201", name: "Biblical Studies", programme: "Theology", tutors: 4 },
 ];
