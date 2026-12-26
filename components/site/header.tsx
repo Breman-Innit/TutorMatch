@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isStudentArea = pathname === "/tutors" || pathname.startsWith("/tutors/");
+  const isStudentArea = pathname === "/dashboard" || pathname === "/tutors" || pathname.startsWith("/tutors/");
 
   useEffect(() => {
     if (!open) return;
@@ -27,10 +27,14 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background">
       {isStudentArea ? (
         <Container className="flex h-16 items-center justify-between">
-          <Link href="/tutors" className="text-lg font-semibold tracking-tight">TutorMatch</Link>
-          <div className="inline-flex items-center gap-2 rounded-full border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+          <Link href="/dashboard" className="text-lg font-semibold tracking-tight">TutorMatch</Link>
+          <nav aria-label="Student workspace" className="hidden items-center gap-5 sm:flex">
+            <Link href="/dashboard" aria-current={pathname === "/dashboard" ? "page" : undefined} className="text-sm text-muted-foreground hover:text-foreground">Dashboard</Link>
+            <Link href="/tutors" aria-current={pathname === "/tutors" || pathname.startsWith("/tutors/") ? "page" : undefined} className="text-sm text-muted-foreground hover:text-foreground">Find tutors</Link>
+          </nav>
+          <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-full border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
             <UserRound className="size-4" aria-hidden="true" /> Student workspace
-          </div>
+          </Link>
         </Container>
       ) : (
         <>

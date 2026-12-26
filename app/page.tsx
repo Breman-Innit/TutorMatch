@@ -59,7 +59,7 @@ export default function HomePage() {
               <p className="text-sm font-medium text-sky-300">Make your next semester count</p>
               <h2 className="mt-3 max-w-lg text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">A familiar face can make a tough course feel easier.</h2>
               <p className="mt-4 max-w-lg leading-relaxed text-white/75">Get practical, one-to-one support from a fellow student who knows the course and can help you find your stride.</p>
-              <Link href="/sign-in" className={buttonStyles({ size: "lg", className: "mt-7 w-fit bg-white text-slate-950 hover:bg-white/90" })}>Find your tutor <ArrowRight className="size-4" /></Link>
+              <Link href="/tutors" className={buttonStyles({ size: "lg", className: "mt-7 w-fit bg-white text-slate-950 hover:bg-white/90" })}>Find your tutor <ArrowRight className="size-4" /></Link>
             </div>
           </Reveal>
         </Container>
@@ -69,11 +69,11 @@ export default function HomePage() {
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <Reveal><p className="text-sm font-medium text-primary">For the campus community</p><h2 className="mt-3 max-w-sm text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">Learn from each other.</h2></Reveal>
             <Stagger className="divide-y border-y">
-              <StaggerItem><div className="flex items-start gap-4 py-5 sm:py-6"><GraduationCap className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /><div className="flex-1"><h3 className="font-medium">Need help with a course?</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Browse approved tutors and find a session that fits your schedule.</p></div><Link href="/sign-in" aria-label="Sign in to find a tutor" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowRight className="size-4" /></Link></div></StaggerItem>
+              <StaggerItem><div className="flex items-start gap-4 py-5 sm:py-6"><GraduationCap className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /><div className="flex-1"><h3 className="font-medium">Need help with a course?</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Browse approved tutors and find a session that fits your schedule.</p></div><Link href="/tutors" aria-label="Browse tutors" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowRight className="size-4" /></Link></div></StaggerItem>
               <StaggerItem><div className="flex items-start gap-4 py-5 sm:py-6"><BadgeCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /><div className="flex-1"><h3 className="font-medium">Ready to tutor?</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Apply with your results, choose the courses you teach, and set your availability.</p></div><Link href="/#become-a-tutor" aria-label="Learn how to become a tutor" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowRight className="size-4" /></Link></div></StaggerItem>
             </Stagger>
           </div>
-          <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6"><p className="text-sm text-muted-foreground">A more personal way to make progress, one course at a time.</p><Link href="/sign-in" className={buttonStyles({ variant: "outline" })}>Explore TutorMatch <ArrowRight className="size-4" /></Link></Reveal>
+          <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6"><p className="text-sm text-muted-foreground">A more personal way to make progress, one course at a time.</p><Link href="/tutors" className={buttonStyles({ variant: "outline" })}>Explore TutorMatch <ArrowRight className="size-4" /></Link></Reveal>
         </Container>
       </section>
       <section id="become-a-tutor" className="scroll-mt-20 border-t bg-muted/35 py-16 sm:py-20">

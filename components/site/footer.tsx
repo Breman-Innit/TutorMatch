@@ -7,7 +7,7 @@ import { footerLinks } from "@/lib/site";
 
 export function Footer() {
   const pathname = usePathname();
-  const isStudentArea = pathname === "/tutors" || pathname.startsWith("/tutors/");
+  const isStudentArea = pathname === "/dashboard" || pathname === "/tutors" || pathname.startsWith("/tutors/");
 
   if (isStudentArea) {
     return (
