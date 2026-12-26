@@ -2,13 +2,13 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock3, Eye, EyeOff, FileCheck2, Upload, Video, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock3, FileCheck2, Upload, Video, MapPin } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sampleCourses } from "@/lib/sample-data";
 import { pentecostProgrammeGroups } from "@/lib/programmes";
 
-const steps = ["Account", "Tutor profile", "Courses", "Rate & availability", "Results", "Review"];
+const steps = ["Student details", "Tutor profile", "Courses", "Rate & availability", "Results", "Review"];
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const formats = ["Online", "In person"] as const;
 const gradeOptions = ["A", "B+", "B", "C+", "C", "Other"];
@@ -22,12 +22,7 @@ export function TutorApplicationWizard() {
   const [complete, setComplete] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [studentId, setStudentId] = useState("");
-  const [studentIdFile, setStudentIdFile] = useState("");
   const [programme, setProgramme] = useState("");
   const [level, setLevel] = useState("");
   const [bio, setBio] = useState("");
@@ -40,12 +35,12 @@ export function TutorApplicationWizard() {
   const [resultsFile, setResultsFile] = useState("");
 
   const courses = sampleCourses;
-  const accountReady = Boolean(name.trim().length >= 2 && email.includes("@") && password.length >= 8 && password === confirmPassword && studentId.trim() && studentIdFile && programme && level);
+  const studentDetailsReady = Boolean(name.trim().length >= 2 && email.includes("@") && studentId.trim() && programme && level);
   const profileReady = bio.trim().length >= 20;
   const coursesReady = selectedCourses.length > 0;
   const scheduleReady = Number(rate) > 0 && selectedFormats.length > 0 && selectedDays.length > 0;
   const resultsReady = Boolean(resultsFile) && selectedCourses.every((code) => Boolean(grades[code]));
-  const canContinue = [accountReady, profileReady, coursesReady, scheduleReady, resultsReady, true][step];
+  const canContinue = [studentDetailsReady, profileReady, coursesReady, scheduleReady, resultsReady, true][step];
 
   const toggleCourse = (course: TutorCourse) => {
     if (selectedCourses.includes(course.code)) {
@@ -65,7 +60,6 @@ export function TutorApplicationWizard() {
   };
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => setResultsFile(event.target.files?.[0]?.name ?? "");
-  const handleStudentIdFile = (event: ChangeEvent<HTMLInputElement>) => setStudentIdFile(event.target.files?.[0]?.name ?? "");
   const selectedCourseDetails = selectedCourses.map((code) => courses.find((course) => course.code === code)).filter((course): course is TutorCourse => Boolean(course));
 
   const handleNext = (event: FormEvent<HTMLFormElement>) => {
@@ -79,8 +73,8 @@ export function TutorApplicationWizard() {
     return (
       <section aria-live="polite" className="rounded-2xl border bg-background p-6 text-center shadow-sm sm:p-10">
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary"><CheckCircle2 className="size-7" aria-hidden="true" /></span>
-        <h2 className="mt-5 text-2xl font-semibold tracking-tight">Application preview complete</h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Your tutor application is ready to submit. This preview has not been sent or saved.</p>
+        <h2 className="mt-5 text-2xl font-semibold tracking-tight">Tutor application preview ready</h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Student verification must be approved before you can submit a real tutor application. This preview has not been sent or saved.</p>
         <div className="mx-auto mt-6 max-w-md rounded-xl border bg-muted/25 p-4 text-left text-sm">
           <p className="font-medium">{name}</p>
           <p className="mt-1 text-muted-foreground">{selectedCourseDetails.length} {selectedCourseDetails.length === 1 ? "course" : "courses"} · GH₵{rate}/hour</p>
@@ -88,7 +82,8 @@ export function TutorApplicationWizard() {
         </div>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={() => setComplete(false)} className={buttonStyles({ variant: "outline", size: "lg" })}>Back to application</button>
-          <Link href="/" className={buttonStyles({ size: "lg" })}>Return to TutorMatch</Link>
+          <Link href="/verification" className={buttonStyles({ size: "lg" })}>Continue to verification <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/" className={buttonStyles({ variant: "outline", size: "lg" })}>Return to TutorMatch</Link>
         </div>
       </section>
     );
@@ -97,7 +92,7 @@ export function TutorApplicationWizard() {
   return (
     <div className="overflow-hidden rounded-2xl border bg-background shadow-sm">
       <div className="border-b px-5 py-5 sm:px-8 sm:py-6">
-        <ol aria-label="Tutor account and application progress" className="grid grid-cols-6 gap-2">
+        <ol aria-label="Tutor application preview progress" className="grid grid-cols-6 gap-2">
           {steps.map((label, index) => {
             const active = index === step;
             const passed = index < step;
@@ -116,16 +111,17 @@ export function TutorApplicationWizard() {
       <form onSubmit={handleNext}>
         <div className="min-h-[380px] px-5 py-6 sm:px-8 sm:py-8">
           {step === 0 && <div>
-            <p className="text-sm leading-relaxed text-muted-foreground">Create your Pentecost University tutor account. These details also help reviewers verify your student status.</p>
+            <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 text-sm leading-relaxed">
+              <p className="font-medium">Use your existing TutorMatch account</p>
+              <p className="mt-1 text-muted-foreground">Students must have approved identity verification before applying to tutor. The application would use details from that same account; this preview cannot check verification status.</p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
+                <Link href="/verification" className="text-primary underline underline-offset-4">Review verification steps</Link>
+                <Link href="/sign-up" className="text-primary underline underline-offset-4">Create an account first</Link>
+              </div>
+            </div>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className={fieldClass} htmlFor="tutor-name">Full name<Input id="tutor-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name as it appears on your results" required /></label>
               <label className={fieldClass} htmlFor="tutor-email">Email address<Input id="tutor-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></label>
-              <label className={fieldClass} htmlFor="tutor-password">Password
-                <span className="relative block"><Input id="tutor-password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required className="pr-12" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"><Eye className={showPassword ? "hidden" : "size-4"} aria-hidden="true" /><EyeOff className={showPassword ? "size-4" : "hidden"} aria-hidden="true" /></button></span>
-              </label>
-              <label className={fieldClass} htmlFor="tutor-confirm-password">Confirm password
-                <span className="relative block"><Input id="tutor-confirm-password" type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" minLength={8} placeholder="Enter your password again" required className="pr-12" /><button type="button" onClick={() => setShowConfirmPassword((visible) => !visible)} aria-label={showConfirmPassword ? "Hide password confirmation" : "Show password confirmation"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"><Eye className={showConfirmPassword ? "hidden" : "size-4"} aria-hidden="true" /><EyeOff className={showConfirmPassword ? "size-4" : "hidden"} aria-hidden="true" /></button></span>
-              </label>
               <label className={fieldClass} htmlFor="tutor-student-id">Student ID number<Input id="tutor-student-id" value={studentId} onChange={(event) => setStudentId(event.target.value)} autoComplete="off" placeholder="Your university ID" required /></label>
               <label className={fieldClass} htmlFor="tutor-programme">Programme
                 <select id="tutor-programme" value={programme} onChange={(event) => setProgramme(event.target.value)} className={selectClass} required>
@@ -138,10 +134,7 @@ export function TutorApplicationWizard() {
                   <option value="" disabled>Select your level</option><option>Level 100</option><option>Level 200</option><option>Level 300</option><option>Level 400</option><option>Postgraduate</option>
                 </select>
               </label>
-              <label className={`${fieldClass} sm:col-span-2`} htmlFor="tutor-student-id-card">Student ID card
-                <span className="relative flex min-h-20 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:bg-muted/50"><Upload className="size-5 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{studentIdFile || "Choose an image to attach"}</span><span className="mt-0.5 block text-xs font-normal">JPG or PNG</span></span><input id="tutor-student-id-card" type="file" accept="image/jpeg,image/png" onChange={handleStudentIdFile} required className="absolute inset-0 cursor-pointer opacity-0" aria-label="Choose student ID card image" /></span>
-              </label>
-              {!accountReady && <p className="text-xs text-muted-foreground sm:col-span-2">Complete your account details, use a valid email, and make sure both passwords match.</p>}
+              {!studentDetailsReady && <p className="text-xs text-muted-foreground sm:col-span-2">Add the student details that would be associated with your existing account to continue this preview.</p>}
             </div>
           </div>}
 
@@ -234,7 +227,6 @@ export function TutorApplicationWizard() {
                 <div><dt className="text-xs text-muted-foreground">Email</dt><dd className="mt-0.5 font-medium">{email}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Programme · level</dt><dd className="mt-0.5 font-medium">{programme} · {level}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Student ID</dt><dd className="mt-0.5 font-medium">••••{studentId.slice(-4)}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Student ID card</dt><dd className="mt-0.5 font-medium">{studentIdFile}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Introduction</dt><dd className="mt-0.5 leading-relaxed">{bio}</dd></div>
               </dl>
             </section>
