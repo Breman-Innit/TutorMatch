@@ -15,7 +15,7 @@ The project is a Next.js and TypeScript frontend prototype. It has useful respon
 | Tutor application | Multi-step preview; application/results are not submitted or saved | `app/become-a-tutor/page.tsx`, `components/site/tutor-application-wizard.tsx` |
 | Tutor/course discovery | Search and filters operate on local sample data | `app/tutors/page.tsx`, `components/site/tutor-directory.tsx`, `lib/sample-data.ts` |
 | Tutor profile and booking | Booking preview; no slot reservation or booking record | `app/tutors/[id]/page.tsx`, `components/site/tutor-booking-panel.tsx` |
-| Dashboards and admin tools | Not present | No student, tutor, or admin dashboard routes found |
+| Dashboards and admin tools | UI shells present; no connected data or permissions | `app/dashboard/page.tsx`, `app/tutor-dashboard/page.tsx`, `app/admin/page.tsx` |
 | Shared backend and operations | Not present | No database, API, auth, private storage, payment, or notification integration configured |
 
 The latest project work focused on separating the tutor signup/application flow. No implementation milestone in this plan is complete end to end yet.
@@ -31,9 +31,9 @@ The latest project work focused on separating the tutor signup/application flow.
 
 **Frontend-only work is the current scope. Backend, database, authentication provider, file storage, and payment integration decisions are deferred.** Keep all current flows clearly in preview mode and do not connect external services as part of this UI pass.
 
-The student and tutor entry journeys explain their verification prerequisites, and sign-in returns to the tutor application when requested. Tutor discovery/profile/booking labels sample records, supports course, format, availability, rate-range, and rating filters, and keeps booking at a review plus verification gate. Student and tutor dashboard shells now show their relevant sections and honest empty preview states. **Next:** add an administrator dashboard UI shell for verification queues, per-course tutor application review, catalogue management, bookings, finance, disputes, moderation, and audit activity. Keep the single-account rule visible: an account can be used as a student and a tutor.
+The student and tutor entry journeys explain their verification prerequisites, and sign-in returns to the tutor application when requested. Tutor discovery/profile/booking labels sample records, supports course, format, availability, rate-range, and rating filters, and keeps booking at a review plus verification gate. Student, tutor, and administrator dashboard UI shells now show their relevant sections and honest empty preview states. **Next:** do a cross-flow polish pass for keyboard access, mobile layouts, navigation, empty/error/preview messaging, and broken character encoding. Keep the single-account rule visible: an account can be used as a student and a tutor.
 
-After that, review the tutor application journey, then add the missing student, tutor, and administrator dashboard UI shells and connect navigation between the main screens. This is UI work only; milestone statuses below describe end-to-end feature completion and must not be marked complete from visual work alone.
+The dashboards are interface previews only; role-based access, records, and management actions still require later backend work. Milestone statuses below describe end-to-end feature completion and must not be marked complete from visual work alone.
 
 ## Milestones
 
@@ -51,7 +51,7 @@ Status meanings: **Not started** means no meaningful implementation; **Prototype
 | 7 | Payments, commission, earnings, and payouts | Not started | Provider capability is confirmed; verified idempotent payment/webhook flow, holds, refunds, commission accounting, tutor balances, payout records, reconciliation, and safe failure handling work. Do not describe a provider balance as escrow without legal/provider validation. |
 | 8 | Session completion, cancellation, rescheduling, and disputes | Not started | Agreed policies are implemented; both parties can complete/report sessions; disputes hold payout where supported; cancellation/refund and rescheduling transitions are recorded and notified. |
 | 9 | Messaging and notifications | Not started | Participant-only conversations and private restricted attachments work; in-app/email notifications and relevant reminders are delivered with read state and rate limits. Add SMS only after provider/cost decision. |
-| 10 | Student, tutor, and administrator dashboards | Not started | Role-specific dashboards expose the required account, verification, application, course, booking, payment, message, notification, review, and admin workflows with server-side permissions. |
+| 10 | Student, tutor, and administrator dashboards | Prototype | Role-specific dashboard shells show account, verification, application, course, booking, payment, message, notification, review, and admin sections. Connected data and server-side permissions remain required for completion. |
 | 11 | Ratings, reviews, and moderation | Not started | Only eligible completed bookings can create one review; edit window, reporting, tutor response, moderation, and private student reliability handling work. |
 | 12 | Security, privacy, and launch readiness | Not started | Access control, private document handling, retention/deletion/export processes, audit logs, rate limits, upload protections, backups, monitoring, and operational recovery are in place; legal/payment obligations are validated for the chosen providers and jurisdiction. |
 
@@ -106,7 +106,7 @@ This order is active while backend work is deferred. It improves the prototype j
 1. Student sign-up and first-use flow: clarify role choice and how one account can use both roles; show email verification and student identity verification as separate UI states; make navigation into browse and booking previews coherent.
 2. Tutor application flow: make prerequisites, per-course review, draft/progress, results upload preview, and final submission preview states understandable; preserve the rule that no minimum grade is assumed.
 3. Student and tutor dashboard shells: provide clear account, verification, booking, application, and profile states with realistic empty, pending, and preview content.
-4. Administrator review UI: provide verification and course-by-course tutor application review screens with decision/reason states, using clearly identified sample data.
+4. Administrator review UI: provide verification and course-by-course tutor application review screens with decision/reason states, using clearly identified sample data. A high-level admin shell now exists; detailed review interactions remain to be prototyped.
 5. Cross-flow polish: responsive behavior, accessible form labels and keyboard use, consistent loading/empty/error/success preview states, and reliable navigation between journeys.
 
 For each UI task, keep claims honest: a preview must say whether information was saved or submitted, and controls that cannot act should not appear to perform a real transaction.
@@ -125,3 +125,4 @@ For each UI task, keep claims honest: a preview must say whether information was
 | 2026-12-26 | Added rate-range and minimum-rating discovery filters, made course matches score ahead of tutor names, filled the missing sample course label, and marked directory/profile/booking facts as sample data. Next UI task is the student dashboard shell. |
 | 2026-12-26 | Added `/dashboard` with student quick actions, verification status guidance, session empty states, and message/notification/payment preview sections. Added student workspace navigation and changed homepage tutor discovery calls to open browsing without requiring sign-in. Next UI task is the tutor dashboard shell. |
 | 2026-12-26 | Added `/tutor-dashboard` with application status, approved course, session, availability, earnings, message, notification, and review sections. Added workspace navigation between student and tutor dashboards and labeled all unavailable data as preview. Next UI task is the administrator dashboard shell. |
+| 2026-12-26 | Added `/admin` with overview metrics and UI sections for identity verification, tutor course reviews, catalogue, users, bookings, finance, disputes, moderation, and audit history. Clearly labeled the route as an unprotected layout preview with no real records or sensitive uploads. Dashboard milestone remains Prototype; next is cross-flow UI polish. |
