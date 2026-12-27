@@ -1,4 +1,8 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
 import { MessageSquareText, ShieldCheck, Star } from "lucide-react";
+import { buttonStyles } from "@/components/ui/button";
 
 const sampleReviews = [
   {
@@ -28,6 +32,14 @@ function Rating({ value }: { value: number }) {
 
 export function ReviewExperiencePreview({ role }: { role: "student" | "tutor" }) {
   const isStudent = role === "student";
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const previewReview = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitted(true);
+  };
 
   return (
     <section id="reviews" aria-labelledby={`reviews-heading-${role}`} className="scroll-mt-24 rounded-xl border bg-background p-5 sm:p-6">
@@ -43,14 +55,38 @@ export function ReviewExperiencePreview({ role }: { role: "student" | "tutor" })
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
         <div>
           <p className="text-sm font-medium">Reviews unlock after a completed session</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">In a live account, only a student with a completed booking could submit a review for that session. A pending, cancelled, or unfinished booking would not qualify. This preview has no booking records and cannot submit or save reviews.</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">In a live account, only a student with a completed booking could submit a review for that session. A pending, cancelled, or unfinished booking would not qualify. The fictional form below only prepares a local preview; it does not submit or save a real review.</p>
         </div>
       </div>
 
       {isStudent ? (
-        <div className="mt-4 rounded-lg border border-dashed p-4">
-          <p className="text-sm font-medium">Your eligible sessions</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Completed session history is not connected, so there are no review invitations to show. A review form would appear here after an eligible session.</p>
+        <div className="mt-4 rounded-lg border p-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div><p className="text-sm font-medium">Sample completed session</p><p className="mt-1 text-xs text-muted-foreground">ACCT 201 with Sample tutor A · fictional booking</p></div>
+            <span className="rounded-full border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary">Eligible in this example</span>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">A completed booking makes this fictional session eligible for a review. Real completed session history is not connected to your account.</p>
+          <form onSubmit={previewReview} className="mt-4 border-t pt-4">
+            <fieldset>
+              <legend className="text-sm font-medium">Your rating</legend>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {[1, 2, 3, 4, 5].map((value) => <label key={value} className={`relative flex size-11 cursor-pointer items-center justify-center rounded-md border transition-colors hover:bg-muted ${rating === value ? "border-primary bg-primary/5" : "bg-background"}`}>
+                  <input className="peer sr-only" type="radio" name={`sample-rating-${role}`} value={value} checked={rating === value} onChange={() => { setRating(value); setSubmitted(false); }} aria-label={`${value} ${value === 1 ? "star" : "stars"}`} />
+                  <Star className={`size-5 ${rating >= value ? "fill-amber-500 text-amber-600" : "text-muted-foreground/50"}`} aria-hidden="true" />
+                  <span className="sr-only">{value} {value === 1 ? "star" : "stars"}</span>
+                  <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2" aria-hidden="true" />
+                </label>)}
+              </div>
+            </fieldset>
+            <label htmlFor={`review-comment-${role}`} className="mt-4 grid gap-1.5 text-sm font-medium">Share a few details
+              <textarea id={`review-comment-${role}`} value={comment} onChange={(event) => { setComment(event.target.value); setSubmitted(false); }} required maxLength={600} rows={4} placeholder="What helped you during this session?" className="w-full resize-y rounded-md border bg-background px-3 py-2.5 text-sm font-normal leading-relaxed placeholder:text-muted-foreground" />
+            </label>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="submit" className={buttonStyles({ size: "md" })}>Preview review</button>
+              <p className="text-xs leading-relaxed text-muted-foreground">Local preview only. Nothing is sent or saved.</p>
+            </div>
+            {submitted && <p role="status" className="mt-3 rounded-md border border-primary/25 bg-primary/5 p-3 text-sm leading-relaxed">Review preview ready for the fictional ACCT 201 session. Your rating and comment are not submitted or stored.</p>}
+          </form>
         </div>
       ) : (
         <div className="mt-4 space-y-3">
