@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, Clock3, CreditCard, Star, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, Clock3, CreditCard, UserRound } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { MessageCenterPreview } from "@/components/site/message-center-preview";
 import { NotificationCenterPreview } from "@/components/site/notification-center-preview";
+import { ReviewExperiencePreview } from "@/components/site/review-experience-preview";
 import { buttonStyles } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -19,10 +20,6 @@ const sections = [
   { label: "Messages", href: "#messages" },
   { label: "Notifications", href: "#notifications" },
   { label: "Reviews", href: "#reviews" },
-];
-
-const activitySections = [
-  { id: "reviews", title: "Ratings and reviews", detail: "Verified reviews from completed sessions would appear here.", icon: Star },
 ];
 
 export default function TutorDashboardPage() {
@@ -48,7 +45,7 @@ export default function TutorDashboardPage() {
         </div>
 
         <nav aria-label="Tutor dashboard sections" className="mt-6 flex flex-wrap gap-2 border-b pb-4">
-          {sections.map((item) => <a key={item.href} href={item.href} className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{item.label}</a>)}
+          {sections.map((item) => <a key={item.href} href={item.href} className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{item.label}</a>)}
         </nav>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
@@ -93,13 +90,7 @@ export default function TutorDashboardPage() {
         <div className="mt-5 grid gap-5">
           <MessageCenterPreview role="tutor" />
           <NotificationCenterPreview role="tutor" />
-          {activitySections.map((item) => {
-            const Icon = item.icon;
-            return <section key={item.id} id={item.id} aria-labelledby={`${item.id}-heading`} className="scroll-mt-24 rounded-xl border bg-background p-5">
-              <div className="flex items-center gap-3"><Icon className="size-5 text-primary" aria-hidden="true" /><h2 id={`${item.id}-heading`} className="font-semibold">{item.title}</h2></div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.detail} This preview has no connected data.</p>
-            </section>;
-          })}
+          <ReviewExperiencePreview role="tutor" />
         </div>
         <p className="mt-5 rounded-xl border bg-muted/25 p-4 text-xs leading-relaxed text-muted-foreground">Every section on this page is a UI preview. No account, application, session, message, review, earning, or payout data is stored.</p>
       </Container>

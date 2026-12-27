@@ -27,6 +27,8 @@ Next.js (App Router), React, TypeScript, Tailwind CSS v4 (tokens in `app/globals
 - Student verification UI
 - Tutor application wizard UI
 - Tutor discovery, profile, and booking previews using sample data
+- Student, tutor, and administrator dashboard previews, including local-only admin review controls
+- Fictional message, notification, and completed-session review previews on student and tutor dashboards
 
 These are frontend prototypes; most flows do not yet persist data or perform real authentication, verification, applications, or bookings.
 

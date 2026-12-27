@@ -67,6 +67,7 @@ export function HeroSlider() {
                 Sign in
               </Link>
               </div>
+              <p className="mt-4 max-w-xl text-xs leading-relaxed text-white/70">Frontend preview: tutor profiles and session details are sample data. Sign-in, applications, and bookings are not connected.</p>
             </div>
           </div>
         </div>

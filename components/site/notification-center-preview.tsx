@@ -40,7 +40,7 @@ export function NotificationCenterPreview({ role }: { role: "student" | "tutor" 
               <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-semibold">{item.title}</h3><span className="rounded-full border px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{item.label}</span><span className="text-[10px] text-muted-foreground">{item.read ? "Read" : "Unread"}</span></div>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
             </div>
-            <button type="button" onClick={() => toggleRead(item.id)} className="shrink-0 text-xs font-medium text-primary underline underline-offset-4">Mark {item.read ? "unread" : "read"}</button>
+            <button type="button" onClick={() => toggleRead(item.id)} className="min-h-11 shrink-0 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-4">Mark {item.read ? "unread" : "read"}</button>
           </div>
         </li>)}
       </ul>

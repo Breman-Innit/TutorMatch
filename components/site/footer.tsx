@@ -27,7 +27,7 @@ export function Footer() {
           <div>
             <p className="text-lg font-semibold tracking-tight">TutorMatch</p>
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-              Peer tutoring from verified students at your university.
+              A frontend preview of peer tutoring for university students.
             </p>
           </div>
           {footerLinks.map((group) => (

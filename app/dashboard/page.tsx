@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, CreditCard, Search, Shi
 import { Container } from "@/components/site/container";
 import { MessageCenterPreview } from "@/components/site/message-center-preview";
 import { NotificationCenterPreview } from "@/components/site/notification-center-preview";
+import { ReviewExperiencePreview } from "@/components/site/review-experience-preview";
 import { buttonStyles } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ const dashboardSections = [
   { label: "Sessions", href: "#sessions" },
   { label: "Messages", href: "#messages" },
   { label: "Notifications", href: "#notifications" },
+  { label: "Reviews", href: "#reviews" },
   { label: "Payments", href: "#payments" },
 ];
 
@@ -50,7 +52,7 @@ export default function StudentDashboardPage() {
         </div>
 
         <nav aria-label="Dashboard sections" className="mt-6 flex flex-wrap gap-2 border-b pb-4">
-          {dashboardSections.map((item) => <a key={item.href} href={item.href} className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{item.label}</a>)}
+          {dashboardSections.map((item) => <a key={item.href} href={item.href} className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{item.label}</a>)}
         </nav>
 
         <section aria-labelledby="quick-actions-heading" className="mt-8">
@@ -91,6 +93,7 @@ export default function StudentDashboardPage() {
         <div className="mt-5 grid gap-5">
           <MessageCenterPreview role="student" />
           <NotificationCenterPreview role="student" />
+          <ReviewExperiencePreview role="student" />
           <section id="payments" aria-labelledby="payments-heading" className="scroll-mt-24 rounded-xl border bg-background p-5">
             <div className="flex items-center gap-3"><CreditCard className="size-5 text-primary" aria-hidden="true" /><h2 id="payments-heading" className="font-semibold">Payments</h2></div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Payment history and refunds are not connected. No transactions have been made in this preview.</p>

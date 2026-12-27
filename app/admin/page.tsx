@@ -69,12 +69,12 @@ export default function AdminDashboardPage() {
         </section>
 
         <nav aria-label="Administrator dashboard sections" className="mt-8 flex flex-wrap gap-2 border-y py-4">
-          {sections.map((section) => <a key={section.id} href={`#${section.id}`} className="rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{section.title}</a>)}
-          <a href="#sample-review" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Interactive sample review</a>
-          <a href="#catalogue-review" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Sample course suggestion</a>
-          <a href="#catalogue-management" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Catalogue management</a>
-          <a href="#user-management" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Users and audit</a>
-          <a href="#booking-disputes" className="rounded-full border px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Bookings and disputes</a>
+          {sections.map((section) => <a key={section.id} href={`#${section.id}`} className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{section.title}</a>)}
+          <a href="#sample-review" className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Interactive sample review</a>
+          <a href="#catalogue-review" className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Sample course suggestion</a>
+          <a href="#catalogue-management" className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Catalogue management</a>
+          <a href="#user-management" className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Users and audit</a>
+          <a href="#booking-disputes" className="whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5">Bookings and disputes</a>
         </nav>
 
         <AdminReviewPreview />
